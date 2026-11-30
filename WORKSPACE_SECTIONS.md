@@ -20,7 +20,7 @@ There is no shared database, authentication, live member directory, publishing o
 
 ## Verification
 
-`node --test tests/conservation-workspace.test.mjs` checks funding constraints, schedule disruption, hostile numeric values, damaged storage, linked export round trips and dangling plan references. `npm run build` checks the full React/TypeScript application and produces `docs/`. The dedicated GitHub workflow builds and deploys using the existing Pages setup without installing dependencies on the user's computer. The existing daily observation refresh remains separate.
+`node --test tests/conservation-workspace.test.mjs` checks funding constraints, schedule disruption, hostile numeric values, damaged storage, linked export round trips and dangling plan references. `npm run build` checks the full React/TypeScript application and produces `docs/`. The dedicated GitHub workflow builds and commits the published files; the existing branch-based Pages workflow deploys them without installing dependencies on the user's computer. The existing daily observation refresh remains separate.
 
 
 ## Social feeds and simulator extension
