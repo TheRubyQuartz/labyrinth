@@ -41,3 +41,10 @@ test('simulation preserves nonnegative population under extreme pressure',()=>{
 test('protection reduces the loss term under the same population model assumptions',()=>{
  const a=simulate({...defaultSimulation,protection:0}),b=simulate({...defaultSimulation,protection:100});assert.ok(b.final>a.final);assert.equal(b.loss,0);
 });
+import {skillNodes,skillState,masteryProgress} from '../app/workshop-skills.ts';
+test('advanced mastery nodes remain locked until their own prerequisite is completed',()=>{
+ const n=skillNodes.find(n=>n.id==='uncertainty');assert.equal(skillState(n,['model','habitat']),'locked');assert.equal(skillState(n,['sampling']),'available');assert.equal(skillState(n,['sampling','uncertainty']),'mastered');
+});
+test('mastery XP counts only unique recognized skill completions',()=>{
+ assert.deepEqual(masteryProgress(['evidence','evidence','unknown']),{count:1,xp:100,rank:1});assert.equal(masteryProgress(skillNodes.map(n=>n.id)).xp,900);
+});
