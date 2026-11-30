@@ -1,3 +1,11 @@
+## Workshop and Network update
+
+Workshop now includes three conservation planning exercises, editable assumptions, saved comparisons and an investigation notebook. Network includes an organization directory, local project briefs, milestones and a local profile. Open `?view=workshop` or `?view=social`. See [WORKSPACE_SECTIONS.md](WORKSPACE_SECTIONS.md) for behavior, calculations and verification.
+
+These are working browser-local modules. Earlier statements below describing them as future modules refer to the earlier version. Shared accounts, public publishing and messaging remain unconnected; the planning exercises are not an Unreal training engine or ecological predictions.
+
+---
+
 # Labyrinth — Exploration
 
 An interactive conservation website mockup with three separate, connected views:
@@ -134,3 +142,4 @@ NOAA readings refresh in the browser on visits, tab return and every 15 minutes 
 See [DATA_GUIDE.md](DATA_GUIDE.md) for coverage, source links, datum distinctions, missing data and refresh behavior. Ecology and news are curated and require editorial updates; they are not automatic news feeds. Seasonal map callouts describe typical activity, not telemetry or observed movement tracks. Marketplace listings remain demonstrations. Workshop and Network are future modules.
 
 The terrain grid is fixed, reduced-resolution NOAA topobathymetry, not navigation soundings or live water depth. Existing repository license and domain configuration are preserved.
+

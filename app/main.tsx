@@ -8,6 +8,7 @@ import './site-theme.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {['workshop','social'].includes(new URLSearchParams(window.location.search).get('view')||'') ? <Suspense fallback={<p role="status">Loading Labyrinth…</p>}><Destinations/></Suspense> : new URLSearchParams(window.location.search).has('entry') || new URLSearchParams(window.location.search).has('view') ? <Suspense fallback={<p role="status">Loading Labyrinth…</p>}><Exploration /></Suspense> : <HomePage />}
+    {['workshop','social','network'].includes(new URLSearchParams(window.location.search).get('view')||'') ? <Suspense fallback={<p role="status">Loading Labyrinth…</p>}><Destinations/></Suspense> : new URLSearchParams(window.location.search).has('entry') || new URLSearchParams(window.location.search).has('view') ? <Suspense fallback={<p role="status">Loading Labyrinth…</p>}><Exploration /></Suspense> : <HomePage />}
   </StrictMode>,
 );
+
