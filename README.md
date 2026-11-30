@@ -1,6 +1,6 @@
 ## Workshop and Network update
 
-Workshop now includes three conservation planning exercises, editable assumptions, saved comparisons and an investigation notebook. Network includes an organization directory, local project briefs, milestones and a local profile. Open `?view=workshop` or `?view=social`. See [WORKSPACE_SECTIONS.md](WORKSPACE_SECTIONS.md) for behavior, calculations and verification.
+Workshop now includes a time-stepped scenario simulator, skills trainer, conservation planning exercises, saved comparisons and investigation notes. Network opens a social post timeline with individual/organization profiles, following, replies, likes, reposts, bookmarks, photo browsing and vertical clips. Project briefs, milestones and the organization directory remain available under Projects. Open `?view=workshop` or `?view=social`. See [WORKSPACE_SECTIONS.md](WORKSPACE_SECTIONS.md) for behavior, calculations and verification.
 
 These are working browser-local modules. Earlier statements below describing them as future modules refer to the earlier version. Shared accounts, public publishing and messaging remain unconnected; the planning exercises are not an Unreal training engine or ecological predictions.
 

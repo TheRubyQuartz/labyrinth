@@ -26,3 +26,18 @@ test('malformed projects and dangling run links are removed without losing valid
  const w=decodeWorkspace(JSON.stringify({version:1,notebook:'Keep this',projects:[null,{id:'p',title:'Real draft',runId:'missing',steps:[true,'true',1]}]}));
  assert.equal(w.notebook,'Keep this');assert.equal(w.projects.length,1);assert.equal(w.projects[0].runId,undefined);assert.deepEqual(w.projects[0].steps,[true,false,false]);
 });
+import {safeMediaUrl,parseNetwork,freshNetwork,simulate,defaultSimulation} from '../app/network-model.ts';
+test('social media links reject scripts, plaintext URLs and embedded credentials',()=>{
+ for(const url of ['javascript:alert(1)','http://example.com/a.mp4','https://user:secret@example.com/a.jpg','not a url'])assert.equal(safeMediaUrl(url),'');
+ assert.equal(safeMediaUrl('https://example.com/a.mp4'),'https://example.com/a.mp4');
+});
+test('network storage does not permit impersonating the example profiles',()=>{
+ const n=parseNetwork(JSON.stringify({...freshNetwork(),posts:[{id:'x',author:'coastal-lab',text:'pretend'},{id:'y',author:'me',text:'my post',photos:['javascript:alert(1)']}]}));
+ assert.equal(n.posts.length,1);assert.equal(n.posts[0].author,'me');assert.deepEqual(n.posts[0].photos,[]);
+});
+test('simulation preserves nonnegative population under extreme pressure',()=>{
+ const r=simulate({...defaultSimulation,pressure:100,protection:0,growth:0});assert.ok(r.values.every(v=>v>=0&&Number.isFinite(v)));assert.equal(r.final,0);
+});
+test('protection reduces the loss term under the same population model assumptions',()=>{
+ const a=simulate({...defaultSimulation,protection:0}),b=simulate({...defaultSimulation,protection:100});assert.ok(b.final>a.final);assert.equal(b.loss,0);
+});
