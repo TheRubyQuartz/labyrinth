@@ -12,6 +12,8 @@ on:
       - 'app/workshop-simulator.tsx'
       - 'app/workshop-simulator.css'
       - 'app/workshop-skills.ts'
+      - 'app/workshop-journey.tsx'
+      - 'app/workshop-journey.css'
       - 'app/workshop-skill-tree.tsx'
       - 'app/workshop-skill-tree.css'
       - 'app/main.tsx'
