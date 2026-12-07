@@ -1,0 +1,321 @@
+{
+  "AS-001": {
+    "file": "as-001.jpg",
+    "caption": "Choptank River waterfront near the Cambridge station",
+    "source": "https://commons.wikimedia.org/wiki/File:On_the_Choptank_River_in_Cambridge,_Maryland.jpg",
+    "credit": "Bronzeage10",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "AS-002": {
+    "file": "as-002.jpg",
+    "caption": "Harbor near the Solomons Island station",
+    "source": "https://commons.wikimedia.org/wiki/File:Solomons_maryland_sailboat_dock_pier_peaceful_harbor.jpg",
+    "credit": "user:CramYourSpam",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "HB-001": {
+    "file": "hb-001.jpg",
+    "caption": "Example of underwater eelgrass",
+    "source": "https://commons.wikimedia.org/wiki/File:Zostera_marina_2.jpg",
+    "credit": "Dimitar Nikolov Berov",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "HB-002": {
+    "file": "hb-002.jpg",
+    "caption": "Example of widgeongrass from Humboldt Bay",
+    "source": "https://commons.wikimedia.org/wiki/File:Ruppiamaritima.jpg",
+    "credit": "Gordon Leppig & Andrea J. Pickart",
+    "license": "Public domain"
+  },
+  "RG-001": {
+    "file": "rg-001.jpg",
+    "caption": "Serengeti National Park",
+    "source": "https://commons.wikimedia.org/wiki/File:Serengeti-Landscape-2012.JPG",
+    "credit": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "RG-002": {
+    "file": "rg-002.jpg",
+    "caption": "Okavango Delta",
+    "source": "https://commons.wikimedia.org/wiki/File:Okavango_Delta,_Botswana1.jpg",
+    "credit": "Joachim Huber",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "RG-003": {
+    "file": "rg-003.jpg",
+    "caption": "Virunga National Park",
+    "source": "https://commons.wikimedia.org/wiki/File:Virunga_National_Park-107997.jpg",
+    "credit": "Yvette Kaboza",
+    "license": "CC BY-SA 3.0 igo",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en"
+  },
+  "RG-004": {
+    "file": "rg-004.jpg",
+    "caption": "Galápagos sea lion at Punta Pitt, San Cristóbal",
+    "source": "https://commons.wikimedia.org/wiki/File:Lobo_marino_(Zalophus_californianus_wollebaeki),_Punta_Pitt,_isla_de_San_Crist%C3%B3bal,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-24,_DD_11.JPG",
+    "credit": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "RG-005": {
+    "file": "rg-005.jpg",
+    "caption": "Great Barrier Reef",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-45_StoryOfWater,_Great_Barrier_Reef,_Australia.jpg",
+    "credit": "NASA/Kjell Lindgren",
+    "license": "Public domain"
+  },
+  "RG-006": {
+    "file": "rg-006.jpg",
+    "caption": "The Sundarbans",
+    "source": "https://commons.wikimedia.org/wiki/File:Save_the_sundarbans_20.jpg",
+    "credit": "Shihabur Rahman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "RG-007": {
+    "file": "rg-007.jpg",
+    "caption": "Jaú National Park in the Central Amazon complex",
+    "source": "https://commons.wikimedia.org/wiki/File:Jau_National_Park.jpg",
+    "credit": "Diego Lezama",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "RG-008": {
+    "file": "rg-008.jpg",
+    "caption": "Pantanal Conservation Area",
+    "source": "https://commons.wikimedia.org/wiki/File:Pantanal,_south-central_South_America_5170.jpg",
+    "credit": "Alicia Yo at the English-language Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "RG-009": {
+    "file": "rg-009.jpg",
+    "caption": "Cloud forest at the edge of La Amistad",
+    "source": "https://commons.wikimedia.org/wiki/File:DirkvdM_cloudforest-jungle.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "RG-010": {
+    "file": "rg-010.jpg",
+    "caption": "Socotra Archipelago",
+    "source": "https://commons.wikimedia.org/wiki/File:Socotra_satview.jpg",
+    "license": "Public domain"
+  },
+  "RG-011": {
+    "file": "rg-011.jpg",
+    "caption": "Wadden Sea",
+    "source": "https://commons.wikimedia.org/wiki/File:13-09-29-nordfriesisches-wattenmeer-RalfR-19.jpg",
+    "credit": "Ralf Roletschek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "RG-012": {
+    "file": "rg-012.jpg",
+    "caption": "Everglades National Park",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_River_of_Grass,_NPSphoto,_G.Gardner_(9255157507).jpg",
+    "credit": "G. Gardner / National Park Service",
+    "license": "Public domain"
+  },
+  "SP-001": {
+    "file": "sp-001.jpg",
+    "caption": "Blue crab molting",
+    "source": "https://commons.wikimedia.org/wiki/File:Callinectes_sapidus.jpg",
+    "credit": "W. P. Hay",
+    "license": "Public domain"
+  },
+  "SP-002": {
+    "file": "sp-002.jpg",
+    "caption": "Eastern oyster bed in Brunswick, Georgia",
+    "source": "https://commons.wikimedia.org/wiki/File:Oyster_bed,_Brunswick,_GA,_US.jpg",
+    "credit": "Jud McCranie",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SP-003": {
+    "file": "sp-003.jpg",
+    "caption": "African savanna elephant",
+    "source": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+    "credit": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SP-004": {
+    "file": "sp-004.jpg",
+    "caption": "Black rhinoceros",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Rhino_at_Working_with_Wildlife.jpg",
+    "credit": "AfricanConservation",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SP-005": {
+    "file": "sp-005.jpg",
+    "caption": "African lion",
+    "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+    "credit": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SP-006": {
+    "file": "sp-006.jpg",
+    "caption": "African leopard",
+    "source": "https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_Kruger.jpg",
+    "credit": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SP-007": {
+    "file": "sp-007.jpg",
+    "caption": "African buffalo",
+    "source": "https://commons.wikimedia.org/wiki/File:African_buffalo_(Syncerus_caffer_caffer)_male_with_cattle_egret.jpg",
+    "credit": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SP-008": {
+    "file": "sp-008.jpg",
+    "caption": "Vaquita in the Gulf of California",
+    "source": "https://commons.wikimedia.org/wiki/File:Vaquita3_Olson_NOAA.jpg",
+    "credit": "Paula Olson, NOAA",
+    "license": "Public domain"
+  },
+  "SP-009": {
+    "file": "sp-009.jpg",
+    "caption": "North Atlantic right whale",
+    "source": "https://commons.wikimedia.org/wiki/File:GRNMS_-_Right_Whales_(31361234602).jpg",
+    "credit": "National Marine Sanctuaries",
+    "license": "Public domain"
+  },
+  "SP-010": {
+    "file": "sp-010.jpg",
+    "caption": "Hawksbill sea turtle",
+    "source": "https://commons.wikimedia.org/wiki/File:Eretmochelys-imbricata-K%C3%A9lonia-2.JPG",
+    "credit": "I, Thierry Caro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "SP-011": {
+    "file": "sp-011.jpg",
+    "caption": "Sumatran orangutan",
+    "source": "https://commons.wikimedia.org/wiki/File:Sumatra-Orang-Utan_im_Pongoland.jpg",
+    "credit": "Fiver, der Hellseher",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "SP-012": {
+    "file": "sp-012.jpg",
+    "caption": "Historical photograph of a Javan rhinoceros at London Zoo",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhinoceros_sondaicus_in_London_Zoo.jpg",
+    "credit": "T. Dixon / Zoological Society of London",
+    "license": "Public domain"
+  },
+  "SP-013": {
+    "file": "sp-013.jpg",
+    "caption": "Red wolf",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_wolf_(4531335218).jpg",
+    "credit": "LaggedOnUser",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "SP-014": {
+    "file": "sp-014.jpg",
+    "caption": "California condor",
+    "source": "https://commons.wikimedia.org/wiki/File:California-condor-gymnogyps-californianus-078_(21196759264).jpg",
+    "credit": "Don Graham",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "TL-001": {
+    "file": "tl-001.jpg",
+    "caption": "Camera trap",
+    "source": "https://commons.wikimedia.org/wiki/File:Camera_trap.jpg",
+    "credit": "Hustvedt",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "TL-002": {
+    "file": "tl-002.jpg",
+    "caption": "Deploying an autonomous recorder for California spotted owl surveys",
+    "source": "https://commons.wikimedia.org/wiki/File:Seeing_Our_Forests_with_Sound_(20230701-FS-Sierra-JH-001).jpg",
+    "credit": "U.S. Forest Service",
+    "license": "Public domain"
+  },
+  "TL-003": {
+    "file": "tl-003.jpg",
+    "caption": "Filtering a water sample for environmental DNA",
+    "source": "https://www.usgs.gov/media/images/edna-filtration",
+    "credit": "Alan M. Cressler / USGS",
+    "license": "Public domain"
+  },
+  "TL-004": {
+    "file": "tl-004.jpg",
+    "caption": "Fitting an elk with a GPS tracking collar",
+    "source": "https://commons.wikimedia.org/wiki/File:Elk_Being_Collared_with_GPS_a_Tracking_Device_-_DPLA_-_e6d70d31128228ab732e70e8329a9c1e.jpg",
+    "credit": "Skokomish Tribe / U.S. Fish and Wildlife Service",
+    "license": "Public domain"
+  },
+  "TL-005": {
+    "file": "tl-005.webp",
+    "caption": "QGIS map and legend",
+    "source": "https://commons.wikimedia.org/wiki/File:QGIS_screenshot.webp",
+    "credit": "Wikideas1",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "TL-006": {
+    "file": "tl-006.jpg",
+    "caption": "Landsat 8 view of deforestation in Rondônia",
+    "source": "https://commons.wikimedia.org/wiki/File:Rond%C3%B4nia_Deforestation_(21_June_2015),_Brazil_(34690697802).jpg",
+    "credit": "O.V.E.R.V.I.E.W.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "TL-007": {
+    "file": "tl-007.jpg",
+    "caption": "Sentinel-2 view of Amazon deforestation",
+    "source": "https://commons.wikimedia.org/wiki/File:Deforestation_in_the_Amazon_(46200453914).jpg",
+    "credit": "Sentinel Hub",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "TL-008": {
+    "file": "tl-008.jpg",
+    "caption": "GEDI receiver telescope in a clean room",
+    "source": "https://www.nasa.gov/technology/science-instruments/innovative-gedi-instrument-now-gathering-forest-data/",
+    "credit": "Desiree Stover / NASA Goddard",
+    "license": "Public domain"
+  },
+  "TL-009": {
+    "file": "tl-009.jpg",
+    "caption": "Disassembled CTD profiler components",
+    "source": "https://commons.wikimedia.org/wiki/File:CTD-me-details_hg.jpg",
+    "credit": "Hannes Grobe",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "TL-010": {
+    "file": "tl-010.jpg",
+    "caption": "Lowering a side-scan sonar towfish",
+    "source": "https://commons.wikimedia.org/wiki/File:US_Navy_021113-N-4397B-002_Fleet_Survey_Team_(FST).jpg",
+    "credit": "U.S. Navy photo by Stacey Byington.",
+    "license": "Public domain"
+  },
+  "TL-011": {
+    "file": "tl-011.jpg",
+    "caption": "Hercules ROV recovering an ocean-floor experiment",
+    "source": "https://commons.wikimedia.org/wiki/File:Expl1196_-_Flickr_-_NOAA_Photo_Library.jpg",
+    "credit": "Mountains in the Sea Research Team; the IFE Crew; and NOAA/OAR/OER.",
+    "license": "Public domain"
+  },
+  "TL-012": {
+    "file": "tl-012.jpg",
+    "caption": "U.S. Forest Service drone mapping survey",
+    "source": "https://commons.wikimedia.org/wiki/File:20240416-FS-GS-Drone-RichardBurke-0009_(54091391420).jpg",
+    "credit": "Greg Stafford / U.S. Forest Service",
+    "license": "Public domain"
+  }
+}

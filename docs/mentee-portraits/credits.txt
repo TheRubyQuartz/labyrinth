@@ -1,0 +1,9 @@
+Portraits used to illustrate fictional mentee profiles. Source photographs are from Pexels.
+
+- avery.jpg — https://www.pexels.com/photo/774909/
+- maya.jpg — https://www.pexels.com/photo/3763188/
+- samira.jpg — https://www.pexels.com/photo/3771118/
+- luis.jpg — https://www.pexels.com/photo/220453/
+- nia.jpg — https://www.pexels.com/photo/3762800/
+
+License: https://www.pexels.com/license/

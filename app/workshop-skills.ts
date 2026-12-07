@@ -1,4 +1,4 @@
-import portfolioSkills from '../public/reference/igloo-complete/labyrinth-skills.json';
+import portfolioSkills from '../public/reference/igloo-complete/labyrinth-skills.json' with {type:'json'};
 
 export const defaultSkill = 'infrastructure';
 type PortfolioSkill = typeof portfolioSkills[number];
