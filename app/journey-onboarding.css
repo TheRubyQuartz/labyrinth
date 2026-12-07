@@ -1,0 +1,44 @@
+.jo-page { color:#f0f6ed; padding:clamp(15px,4vw,34px) 0 30px; }
+.jo-heading,.jo-toolbar,.jo-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.jo-heading h1 { margin:4px 0 10px; font:400 clamp(31px,6vw,56px)/1.06 Georgia,serif; }
+.jo-heading p,.jo-selection,.jo-toolbar span { color:#c9d9c8; margin:0; }
+.jo-heading a,.jo-back { color:#dceab5; min-height:42px; display:inline-flex; align-items:center; gap:7px; }
+.jo-toolbar { margin:13px 0; }
+.jo-toolbar input { min-height:42px; }
+.jo-projects { list-style:none; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.cj-page .jo-projects button { position:relative; display:block; padding:0; width:100%; height:100%; text-align:left; border:1px solid #557062; border-radius:9px; overflow:hidden; background:#193028; color:#f0f6ed; }
+.cj-page .jo-projects button[aria-pressed=true] { border-color:#ddedb4; box-shadow:inset 0 0 0 1px #ddedb4; }
+.jo-projects img { display:block; width:100%; height:clamp(88px,16vw,150px); object-fit:cover; }
+.jo-project-name { min-height:60px; display:block; padding:8px 10px; font-weight:650; overflow-wrap:anywhere; }
+.jo-project-name small { display:block; font-weight:400; color:#c9d9c8; }
+.jo-select { position:absolute; top:8px; right:8px; display:grid; place-items:center; width:27px; height:27px; border:1px solid #dbe9ce; border-radius:50%; color:#122119; background:#132c21cb; }
+.jo-projects [aria-pressed=true] .jo-select { background:#dceab5; }
+.jo-track { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; margin:12px 0 20px; border:1px solid #476658; border-radius:8px; overflow:hidden; background:#13271e; }
+.jo-track li+li { border-inline-start:1px solid #476658; }
+.jo-track li>span,.cj-page .jo-track li>button { width:100%; min-height:48px; display:flex; align-items:center; justify-content:center; gap:7px; padding:5px; border:0; border-radius:0; background:transparent; color:#c6d7c7; font-size:14px; }
+.jo-track li[data-current=true] { background:#304736; box-shadow:inset 0 -3px #dceab5; }
+.jo-track li[data-current=true]>*,.jo-track li[data-past=true] svg { color:#e9f5cf; }
+.jo-track svg { flex:none; }
+.jo-selection { font-weight:650; margin:0 0 8px; }
+.jo-panel { max-width:780px; margin:0 0 12px; padding:clamp(15px,3vw,28px); border:1px solid #587266; border-radius:9px; background:#193028; }
+.jo-panel h2 { margin:0 0 8px; font:400 clamp(22px,3vw,30px)/1.16 Georgia,serif; }
+.jo-panel p { margin:7px 0; }
+.jo-guide-steps { margin:14px 0 8px;padding-left:1.4rem; }
+.jo-guide-steps li { padding:6px 0 6px 4px; }
+.jo-guide-steps li::marker { color:#dceab5;font-weight:700; }
+.jo-panel blockquote { border-inline-start:3px solid #adc98d; margin:10px 0 0; padding:3px 0 3px 12px; color:#dceab5; }
+.jo-link { display:inline-flex; align-items:center; gap:6px; min-height:42px; color:#dceab5; font-weight:650; }
+.jo-link:hover,.jo-heading a:hover,.jo-archive-list a:hover { text-decoration:underline; }
+.jo-focus { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; margin:12px 0; }
+.jo-focus select,.jo-toolbar input { min-width:0; max-width:100%; min-height:40px; padding:6px 8px; border:1px solid #6b826e; border-radius:5px; background:#10261c; color:#edf6e7; color-scheme:dark; }
+.jo-archive-list { list-style:none; padding:0; margin:12px 0 0; }
+.jo-archive-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; align-items:start; padding:8px 0; border-top:1px solid #476658; }
+.jo-archive-list summary { cursor:pointer; padding:6px 0; font-weight:650; min-height:36px; }
+.jo-archive-list a { color:#dceab5; display:inline-flex; gap:5px; align-items:center; min-height:37px; }
+.cj-page .jo-archive-list button { min-height:35px; padding:5px 10px; }
+.cj-page .jo-archive-list button[aria-pressed=true] { color:#e9f5cf; border-color:#a8bf87; background:#334c36; }
+.jo-status:empty { display:none; }
+.jo-actions { justify-content:flex-end; position:sticky; bottom:0; padding:12px 0; background:#12231cf5; z-index:3; }
+.jo-page :focus-visible { outline:2px solid #e5f0bd; outline-offset:2px; }
+@media(max-width:700px){.jo-projects{grid-template-columns:repeat(2,minmax(0,1fr))}.jo-actions{padding-right:45px}}
+@media(max-width:440px){.jo-track li>span,.cj-page .jo-track li>button{flex-direction:column;gap:3px;font-size:12px}}

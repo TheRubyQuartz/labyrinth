@@ -1,0 +1,101 @@
+:root {
+  --quest-gradient:radial-gradient(ellipse at 24% 0,#4e2988 0,#311751 49%,#211136 100%);
+  --quest-ink:#f6efff;
+  --quest-accent:#dfc5ff;
+  --quest-line:#805ab7;
+  --quest-muted:#d7c5eb;
+  --quest-panel:#2c1749;
+  --quest-raised:#3c235c;
+  --quest-field:#211136;
+}
+
+.quest-log-launcher {
+  position:fixed; z-index:85;
+  right:calc(6px + env(safe-area-inset-right)); bottom:calc(6px + env(safe-area-inset-bottom));
+  display:grid; place-items:center; width:48px; height:48px;
+  border:1px solid #ac8cf3; border-radius:12px 3px 7px 3px;
+  color:#e9dbff; background:linear-gradient(145deg,#542d91,#24113f 78%);
+  box-shadow:inset 0 0 0 3px #24113f,0 4px 21px #110720dd;
+}
+.quest-log-launcher:hover { background:#6436a9; color:#fff5ff; }
+.quest-log {
+  position:fixed; inset:auto max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) auto;
+  width:min(510px,calc(100% - 18px)); max-height:calc(100dvh - 18px);
+  margin:0; padding:0; overflow:auto; border:1px solid #a181d5; border-radius:7px;
+  background:var(--quest-gradient);
+  color:var(--quest-ink); box-shadow:inset 0 0 0 4px #24123d,inset 0 0 0 5px #664294,0 24px 70px #110720dc;
+}
+.quest-log::backdrop { background:#15072182 !important; }
+.quest-log-inner { padding:17px 20px 15px; }
+.quest-log header { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--quest-line); color:var(--quest-accent); }
+.quest-log h2 { margin:0; flex:1; font:400 29px/1.1 Georgia,serif; }
+.quest-log header button { display:grid; place-items:center; width:44px; min-height:44px; }
+.quest-log label { display:grid; gap:5px; margin:14px 0 10px; color:var(--quest-muted); font-size:13px; }
+.quest-log select { width:100%; max-width:none; min-height:41px; padding:7px 10px; color:#f6efff; background:#281444; border:1px solid var(--quest-line); border-radius:4px; }
+.quest-log ol { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:4px; }
+.quest-log li > details > summary {
+  display:grid; grid-template-columns:32px minmax(0,1fr) auto; align-items:center; gap:9px;
+  min-height:48px; padding:8px; color:inherit; text-decoration:none; border:1px solid transparent; border-radius:5px;
+}
+.quest-log li > details > summary[data-next=true], .quest-log li > details > summary:hover { border-color:#a37ce8; background:#774abb54; }
+.quest-log li strong { font:400 18px/1.15 Georgia,serif; }
+.quest-log li small { display:block; margin-top:2px; color:var(--quest-muted); font-size:12px; }
+.quest-log-seal { display:grid; place-items:center; height:28px; width:28px; border-radius:50%; border:1px solid var(--quest-line); color:var(--quest-accent); font:400 16px Georgia,serif; }
+.quest-log li > details > summary[data-done=true] .quest-log-seal { color:#f0e2ff; background:#562e8f; border-color:#b296e4; }
+.quest-log :focus-visible,.quest-log-launcher:focus-visible { outline:2px solid #dfc5ff; outline-offset:3px; }
+@media (max-width:720px) {
+  .sn-app .sn-left nav { padding-right:57px; }
+  .cj-selection-tray { margin-right:50px; }
+}
+
+.quest-log li > details > summary { cursor:pointer;list-style:none; }
+.quest-log summary::-webkit-details-marker { display:none; }
+.quest-log li > details[open] > summary { border-color:#a37ce8;background:#774abb45; }
+.quest-log li > details[open] > summary > svg:last-child { transform:rotate(180deg); }
+.quest-log-items { display:grid;gap:6px;padding:4px 0 8px 12px; }
+.quest-log-items > details { padding:6px 9px;border-left:1px solid var(--quest-line); }
+.quest-log-items summary { cursor:pointer;color:var(--quest-accent);font-weight:650;overflow-wrap:anywhere; }
+.quest-log-items summary::before { content:'›';margin-right:7px; }
+.quest-log-items details[open] > summary::before { content:'⌄'; }
+.quest-log-items p { margin:5px 0;color:var(--quest-muted); }
+.quest-log-text { white-space:pre-wrap;overflow-wrap:anywhere; }
+.quest-log-empty { margin:6px 12px;color:var(--quest-muted);font-size:13px; }
+.quest-log-milestones { border-top:1px solid var(--quest-line);padding:8px 0 0;margin:10px 0; }
+.quest-log-milestones > div { display:flex;justify-content:space-between;gap:10px;font-size:13px; }
+.quest-log-milestones dd { margin:0;color:var(--quest-muted); }
+.quest-log-journal { border-top:1px solid var(--quest-line);padding-top:11px;margin-top:10px; }
+.quest-log-journal h3 { margin:0 0 5px;font:400 21px Georgia,serif;color:var(--quest-accent); }
+
+.lab-saved-strip {
+  position:fixed; inset:auto 0 0; z-index:35;
+  min-height:60px; display:flex; align-items:center; justify-content:center; gap:25px;
+  padding:9px 54px; box-shadow:0 -2px 18px #160d073b; font-size:13px;
+  color:#fff1cc; background:#503b19; border-top:1px solid #866738;
+}
+.lab-saved-strip[data-saved-section=network] {
+  color:#ffe4d2; background:#542c1c; border-color:#975635;
+}
+.lab-saved-strip[data-saved-section=archive] {
+  color:#e4edf3; background:#303d48; border-color:#69889b;
+}
+.lab-saved-strip[data-saved-section=projects] {
+  color:#e4f0d4; background:#233e31; border-color:#597564;
+}
+body:has(.lab-saved-strip[data-saved-section=projects]) .cj-selection-tray { bottom:70px; }
+body:has(.lab-saved-strip[data-saved-section=projects]) .jo-actions { bottom:60px; }
+.lab-saved-strip > :is(.lab-saved-action,.lab-saved-dismiss) {
+  display:inline-flex; align-items:center; gap:10px; min-height:40px;
+  padding:8px 16px; border:1px solid currentColor; border-radius:25px;
+  color:inherit; background:transparent; font:inherit; white-space:nowrap; cursor:pointer;
+}
+.lab-saved-strip > .lab-saved-dismiss { border-color:transparent; padding:8px; }
+.lab-saved-strip > :is(.lab-saved-action,.lab-saved-dismiss):hover { background:#ffffff18; }
+.lab-saved-strip > :is(.lab-saved-action,.lab-saved-dismiss):focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+body:has(.lab-saved-strip) #root { padding-bottom:60px; }
+@media (max-width:600px) {
+  .lab-saved-strip { min-height:58px; gap:10px; }
+  .lab-saved-strip > svg { display:none; }
+  .lab-saved-strip > .lab-saved-action { padding-inline:12px; }
+  .lab-saved-strip[data-saved-section=network] { bottom:57px; }
+  body:has(.lab-saved-strip[data-saved-section=projects]) .jo-actions { bottom:58px; }
+}

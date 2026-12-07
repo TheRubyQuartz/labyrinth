@@ -1,6 +1,6 @@
 /* Standard Store geometry; overrides the education campaign, not the site navigation. */
 .xr-view-marketplace .edu-section.benefits .edu-card{min-height:340px}
-.xr-view-marketplace :is(.xr-products,.edu-rail,.market-category-rail){max-width:100%;min-width:0;scrollbar-width:thin!important;scrollbar-color:#d99a6c #38251d;cursor:grab;touch-action:pan-x pan-y}
+.xr-view-marketplace :is(.xr-products,.edu-rail,.market-category-rail){max-width:100%;min-width:0;scrollbar-width:thin!important;scrollbar-color:var(--site-muted) var(--site-surface);cursor:grab;touch-action:pan-x pan-y}
 .xr-view-marketplace :is(.xr-products,.edu-rail,.market-category-rail)::-webkit-scrollbar{display:block!important;height:10px}
 .xr-view-marketplace :is(.xr-products,.edu-rail,.market-category-rail).is-dragging{scroll-snap-type:none;cursor:grabbing;user-select:none;scroll-behavior:auto}
 .xr-view-marketplace .xr-store{--store-inset:clamp(24px,4vw,64px);overflow:clip;min-width:0}

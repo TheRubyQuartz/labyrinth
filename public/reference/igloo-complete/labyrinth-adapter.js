@@ -1,4 +1,9 @@
 // Labyrinth content adapter. The attributed reference renderer owns motion, VFX and sound.
+import {openHomeDestination} from './labyrinth-home-navigation.js';
+const skillsUrl=new URL('./labyrinth-skills.json',import.meta.url);
+const portfolioSkills=await fetch(skillsUrl).then(response=>response.ok?response.json():[]).catch(()=>[]);
+const appRoot=new URL('../../',import.meta.url);
+
 export function installLabyrinth({config,geometry,textures,Geometry,Attribute,DataTexture,Data3DTexture,RGBA,Byte,Linear,SRGB}){
  const root='/reference/igloo-complete/labyrinth/';
  const destination=view=>'/?view='+view;
@@ -11,7 +16,14 @@ export function installLabyrinth({config,geometry,textures,Geometry,Attribute,Da
   exhibit('ENVIRONMENTS / Connected habitats','environments','lab-habitat','cube1','Explore environments as connected systems: terrain, water, living communities and the forces that change them.\n\nThis miniature alpine habitat is an illustrative scene. Discover habitat records, compare environmental evidence, or enter the workshop to begin an investigation.',[{name:'Environment records',link:destination('archive')},{name:'Enter workshop',link:destination('workshop')}]),
   exhibit('ASSETS / Field instruments','field-assets','lab-asset','cube3','Tools connect observations to evidence. This environmental monitoring station combines a wind sensor, protected instruments, a solar panel and a field tripod.\n\nThe model is an illustrative asset, not a live sensor. Explore the asset and marketplace collections to connect equipment with an investigation.',[{name:'Browse assets',link:destination('marketplace')},{name:'Start an investigation',link:destination('workshop')}])
  ];
- config.links=[{title:'Archive',url:destination('archive'),vdb:'lab-archive',scale:1.15},{title:'Workshop',url:destination('workshop'),vdb:'lab-workshop',scale:1.15},{title:'Network',url:destination('social'),vdb:'lab-social',scale:1.15}];
+ const particleShapes=['lab-workshop','lab-archive','lab-social'];
+ if(portfolioSkills.length){
+  config.links=portfolioSkills.map((skill,index)=>{
+   const url=new URL(appRoot);
+   url.search=new URLSearchParams({view:'workshop',lesson:skill.id}).toString();
+   return {title:skill.name,url:url.pathname+url.search,vdb:particleShapes[index%particleShapes.length],scale:1.15};
+  });
+ }else config.links=particleShapes.map(vdb=>({title:'Workshop',url:destination('workshop'),vdb,scale:1.15}));
  const geometryCache=new Map(),originalLoad=geometry.load.bind(geometry);
  geometry.load=function(name,...args){const key=/^lab-(specimen|habitat|world|asset|globe|expedition-book|expedition-calendar|expedition-kit)\.drc$/.test(name)?name.slice(4,-4):null;if(!key)return originalLoad(name,...args);if(!geometryCache.has(key))geometryCache.set(key,fetch(root+key+'.json').then(r=>{if(!r.ok)throw Error('Missing Labyrinth model: '+key);return r.json()}).then(async data=>{const response=await fetch(root+data.binary);if(!response.ok)throw Error('Missing Labyrinth geometry: '+key);const binary=await response.arrayBuffer(),g=new Geometry();for(const [name,a]of Object.entries(data.attributes))g.setAttribute(name,new Attribute(new Float32Array(binary,a.offset,a.length),a.itemSize));if(data.index)g.setIndex(new Attribute(new Uint32Array(binary,data.index.offset,data.index.length),1));g.computeBoundingBox();g.computeBoundingSphere();return g}));return geometryCache.get(key)};
  const cache=new Map(),originalTexture=textures.load.bind(textures);
@@ -48,6 +60,19 @@ export function installLabyrinth({config,geometry,textures,Geometry,Attribute,Da
  function volume(kind){const n=48,a=new Uint8Array(n*n*n*4),eps=.005;for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++){const px=(x+.5)/n-.5,py=(y+.5)/n-.5,pz=(z+.5)/n-.5,d=sdf(kind,px,py,pz),g=[sdf(kind,px+eps,py,pz)-sdf(kind,px-eps,py,pz),sdf(kind,px,py+eps,pz)-sdf(kind,px,py-eps,pz),sdf(kind,px,py,pz+eps)-sdf(kind,px,py,pz-eps)],len=Math.hypot(...g)||1,i=((z*n+y)*n+x)*4;for(let k=0;k<3;k++)a[i+k]=Math.round(127.5+127.5*g[k]/len);a[i+3]=Math.round(127.5+Math.max(-1,Math.min(1,d/2))*127.5)}const t=new Data3DTexture(a,n,n,n);t.format=RGBA;t.type=Byte;t.minFilter=t.magFilter=Linear;t.needsUpdate=true;t._loaded=Promise.resolve(t);return t}
  textures.load=function(name,...args){let key=null;if(name==='ui/logo-datatexture.ktx2')key='logo';else if(/(?:cubes\/)?lab-(specimen|habitat|world|asset)(?:_dark)?_color\.ktx2/.test(name))key='palette';else if(name.startsWith('volumes/lab-'))key=name.slice(12,-5);if(key){if(!cache.has(key))cache.set(key,key==='logo'?wordmark():key==='palette'?palette():volume(key));return cache.get(key)}return originalTexture(name,...args)};
  // Keep local destination navigation in the parent app, never nested inside the scene frame.
- const open=window.open.bind(window);window.open=(url,...args)=>{if(typeof url==='string'&&url.startsWith('/?')){parent.location.assign(url);return{focus(){}}}return open(url,...args)};
+ const open=window.open.bind(window);window.open=(url,...args)=>{
+  if(typeof url==='string'&&url.startsWith(appRoot.pathname+'?')){
+   const destinationUrl=new URL(url,appRoot);
+   if(destinationUrl.searchParams.has('lesson')){
+    try{
+     const project=sessionStorage.getItem('labyrinth-home-project');
+     if(project)destinationUrl.searchParams.set('journey',project);
+    }catch{}
+   }
+   openHomeDestination(destinationUrl);
+   return {focus(){}};
+  }
+  return open(url,...args);
+ };
  window.__labyrinthContent={models:['igloo','specimen','habitat','asset','globe'],destinations:config.links.map(x=>({title:x.title,url:x.url})),exhibits:config.cubes.map(x=>x.hash)};
 }

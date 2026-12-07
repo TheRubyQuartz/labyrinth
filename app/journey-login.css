@@ -1,0 +1,31 @@
+.jl-page {
+  --jl-ink: #edf4e9;
+  --jl-accent: #d6eba9;
+  position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden;
+  min-height: 100dvh; padding: 28px 16px; color: var(--jl-ink);
+  background: radial-gradient(ellipse at 52% 45%, #203e34, #101e19 55%, #091411 95%);
+}
+.jl-orbit { position:absolute; width:min(84vw,690px); aspect-ratio:1; z-index:-1; border:1px solid #adcaa23a; border-radius:50%; transform:rotate(-18deg); }
+.jl-orbit span, .jl-orbit i, .jl-orbit b { position:absolute; display:block; border:1px solid #adcaa23a; border-radius:50%; inset:9%; }
+.jl-orbit i { inset:1% 22%; transform:rotate(49deg); }
+.jl-orbit b { inset:21% -6%; animation:jl-drift 18s linear infinite; }
+.jl-orbit b::after { content:''; position:absolute; top:50%; left:-4px; width:8px; height:8px; border-radius:50%; background:#e4fba9; box-shadow:0 0 24px #d2fa87; }
+@keyframes jl-drift { to { transform:rotate(360deg); } }
+.jl-card {
+  width:min(100%,425px); box-sizing:border-box; padding:clamp(25px,5vw,44px); border:1px solid #6f8c76;
+  border-radius:18px; background:#12231cf2; box-shadow:0 28px 90px #0008;
+}
+.jl-mark { color:var(--jl-accent); }
+.jl-card h1 { margin:14px 0 26px; color:#f4f8ef; font:400 clamp(35px,6vw,48px)/1.1 Georgia,serif; }
+.jl-card form,.jl-card label { display:grid; gap:10px; }
+.jl-card label { font-size:14px; font-weight:600; }
+.jl-card input,.jl-card select { box-sizing:border-box; width:100%; min-height:45px; padding:10px 12px; color:#f3f6ee; background:#0b1a15; border:1px solid #688474; border-radius:7px; }
+.jl-primary,.jl-switch { width:100%; display:flex; align-items:center; justify-content:center; gap:8px; min-height:45px; border-radius:7px; font-weight:650; }
+.jl-primary { margin-top:6px; color:#152319; background:var(--jl-accent); border:1px solid var(--jl-accent); }
+.jl-primary:hover { background:#e8f6cb; }
+.jl-switch { margin-top:6px; color:var(--jl-accent); }
+.jl-device,.jl-card details { color:#bdcbbf; font-size:13px; }
+.jl-card details input { margin-top:9px; }
+.jl-status { color:#f4d8ab; font-size:13px; }
+.jl-card :focus-visible { outline:2px solid var(--jl-accent); outline-offset:3px; }
+@media(prefers-reduced-motion:reduce){.jl-orbit b{animation:none}}

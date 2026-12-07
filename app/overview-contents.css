@@ -1,0 +1,17 @@
+.overview-contents-trigger {
+  display:inline-grid; place-items:center; width:44px; min-width:44px; min-height:44px;
+  color:#dcebbf; border:1px solid #668374; border-radius:7px; background:#172c23;
+}
+.overview-contents-trigger:hover { background:#2a4233; }
+.overview-contents-panel { width:min(420px,92vw)!important; max-width:420px!important; overflow:hidden; }
+.overview-contents-panel .article-toc { display:block; overflow-y:auto; min-height:0; padding:0 24px 28px; font-size:14px; }
+.overview-contents-panel .article-toc ul { display:block; padding-left:0; list-style:none; }
+.overview-contents-panel .article-toc li { margin:10px 0; }
+.overview-contents-panel .article-toc ul ul { margin-left:5px; padding-left:16px; border-left:1px solid var(--border); }
+.overview-contents-panel .article-toc a { color:var(--primary); }
+.overview-contents-panel .article-toc details summary { cursor:pointer; }
+.overview-contents-trigger:focus-visible,.overview-contents-panel :focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+.cj-overview-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 14px; }
+.cj-overview-tools .cj-project-back { margin:0; }
+.cj-overview-hero,.cj-project-workflow li,.cj-reading-disclosure,.cj-notes-disclosure { scroll-margin-top:85px; }
+body .wiki-layout .wiki-contents:has(.overview-contents-trigger) { justify-content:flex-start; align-items:center; flex-wrap:nowrap; }

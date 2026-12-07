@@ -1,0 +1,74 @@
+[
+  {
+    "id": "infrastructure",
+    "name": "Infrastructure",
+    "subtitle": "Construction & Electronics",
+    "description": "Site planning, drafting, and materials for buildings, bridges, and other civil works, alongside circuits, sensors, device repair, networking, software, and cloud systems."
+  },
+  {
+    "id": "transport",
+    "name": "Transport",
+    "subtitle": "Vehicles & Manufacturing",
+    "description": "Design and maintenance of cars, boats, and aircraft, plus materials, CAD, machining, 3D printing, robotics, and automation."
+  },
+  {
+    "id": "graphics",
+    "name": "Graphics",
+    "subtitle": "Information & Photography",
+    "description": "Research, databases, statistics, data visualization, and machine learning, alongside camera work, lighting, and editing for wildlife, sports, and live performances."
+  },
+  {
+    "id": "community",
+    "name": "Community",
+    "subtitle": "Society & Commerce",
+    "description": "Cultural history, civic life, and public policy, plus entrepreneurship, finance, marketing, and how organizations manage supply chains."
+  },
+  {
+    "id": "health",
+    "name": "Health",
+    "subtitle": "Medicine & Cuisine",
+    "description": "Anatomy, disease prevention, emergency care, and rehabilitation, along with cooking, fermentation, food safety, and how ingredients are grown and preserved."
+  },
+  {
+    "id": "athletics",
+    "name": "Athletics",
+    "subtitle": "Combat & Fitness",
+    "description": "Martial arts, competition rules, judging, and stage choreography, along with strength training, biomechanics, coaching, mobility, and recovery."
+  },
+  {
+    "id": "modeling",
+    "name": "Modeling",
+    "subtitle": "Games & Sculpting",
+    "description": "Tabletop strategy, role-playing, esports, and playtesting, plus creating creatures and props with digital tools, textures, clay, and 3D printing."
+  },
+  {
+    "id": "art",
+    "name": "Art",
+    "subtitle": "Animation & Fashion",
+    "description": "Illustration, storyboards, character movement, and stop motion, alongside garment sketching, patternmaking, textiles, costumes, and digital clothing."
+  },
+  {
+    "id": "ecology",
+    "name": "Ecology",
+    "subtitle": "Nature & Simulation",
+    "description": "GIS, terrain mapping, weather, hydrology, and habitat conservation, alongside systems design, numerical models, and real-time physics for interactive environments."
+  },
+  {
+    "id": "emergencies",
+    "name": "Emergencies",
+    "subtitle": "Survival & Extremes",
+    "description": "Outdoor navigation, shelter, and hazard awareness, plus safety in demanding settings like mountains and open water, disaster preparedness, and search and rescue."
+  },
+  {
+    "id": "production",
+    "name": "Production",
+    "subtitle": "Film & Theatrics",
+    "description": "Cinematography, directing, editing, color grading, and compositing, along with stagecraft, set and prop design, lighting, practical effects, and managing live performances."
+  },
+  {
+    "id": "composition",
+    "name": "Composition",
+    "subtitle": "Music & Literature",
+    "description": "Instrumental and vocal performance, songwriting, sound design, recording, and mixing, alongside narrative writing, scripts, poetry, folklore, and publishing."
+  }
+]

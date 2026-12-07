@@ -1,3 +1,4 @@
+import type {ArchiveReference} from './archive-reference-catalog';
 import snapshot from './conservation-snapshot.json';
 import {latest,formatMetric,isStale,type ConservationData} from '../lib/conservation-types';
 const profiles = [
@@ -17,4 +18,4 @@ export function buildRecords(data:ConservationData){
  });
 }
 export const records=buildRecords(snapshot as ConservationData);
-export type BayRecord=ReturnType<typeof buildRecords>[number];
+export type BayRecord=ReturnType<typeof buildRecords>[number] & {reference?:ArchiveReference};

@@ -9,6 +9,6 @@
  const attachShadow=Element.prototype.attachShadow;
  Element.prototype.attachShadow=function(options){const root=attachShadow.call(this,options);roots.push(root);return root};
  const canvasIn=root=>root.querySelector('canvas')||roots.some(shadow=>shadow.querySelector('canvas'));
- const loading=setInterval(()=>{if(canvasIn(document)&&!document.querySelector('#loader')){notify('ready');clearInterval(loading)}},250);
+ const loading=setInterval(()=>{if(canvasIn(document)&&!document.querySelector('#loader')){notify('ready');dispatchEvent(new Event('labyrinth-home-ready'));clearInterval(loading)}},250);
  addEventListener('keydown',event=>{if(event.key==='Escape')notify('escape')});
 })();

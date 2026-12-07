@@ -1,0 +1,61 @@
+{
+  "bay": {
+    "artist": "W. P. Hay",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Callinectes_sapidus.jpg",
+    "file": "bay.jpg"
+  },
+  "amazon-reforestation": {
+    "artist": "Uederson de Amadeu Ferreira",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arvores_amaz%C3%B4nicas_01.jpg",
+    "file": "amazon-reforestation.jpg"
+  },
+  "amazon": {
+    "artist": "Antonio Campoy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amazon_Rainforest.jpg",
+    "file": "amazon.jpg"
+  },
+  "great-green-wall": {
+    "artist": "NOAA, US Gov, Unidentified",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Sahel_forest_near_Kayes_Mali.jpg",
+    "file": "great-green-wall.jpg"
+  },
+  "elephants": {
+    "artist": "Sandro Senn",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_in_Kenya.jpg",
+    "file": "elephants.jpg"
+  },
+  "rhino": {
+    "artist": "(c) martin ingemansson, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/474635786",
+    "file": "rhino.jpg"
+  },
+  "reef": {
+    "artist": "(c) Gregor Bailar, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/693041474",
+    "file": "reef.jpg"
+  },
+  "borneo": {
+    "artist": "(c) Pirataber, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/62662319",
+    "file": "borneo.jpg"
+  },
+  "galapagos": {
+    "artist": "(c) John G. Phillips, some rights reserved (CC BY)",
+    "license": "cc-by",
+    "source": "https://www.inaturalist.org/photos/35708591",
+    "file": "galapagos.jpg"
+  }
+}

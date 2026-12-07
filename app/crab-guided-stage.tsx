@@ -9,12 +9,17 @@ function title(node:ReactNode,index:number):string{if(!isValidElement(node))retu
 export function CrabGuidedStage({children,label}:{children:ReactNode;label:string}){
  const nodes=flatten(children);const steps:{title:string;nodes:ReactNode[]}[]=[];
  nodes.forEach(node=>{if(isValidElement(node)&&typeof node.type==='string'&&['h3','p'].includes(node.type)){if(!steps.length)steps.push({title:'Introduction',nodes:[]});steps[steps.length-1].nodes.push(node)}else steps.push({title:title(node,steps.length),nodes:[node]})});
- const [active,setActive]=useState(0);const [titles,setTitles]=useState<string[]>([]);const root=useRef<HTMLDivElement>(null);const current=Math.min(active,Math.max(0,steps.length-1));
- useEffect(()=>{const update=()=>{const labels=Array.from(root.current?.querySelectorAll(':scope > [data-guided-step]')||[]).map(el=>el.querySelector('h2,h3,h4,h5')?.textContent?.trim()||'');setTitles(previous=>JSON.stringify(previous)===JSON.stringify(labels)?previous:labels)};update();const observer=new MutationObserver(update);if(root.current)observer.observe(root.current,{childList:true,subtree:true});return()=>observer.disconnect()},[]);
- steps.forEach((step,i)=>{if(titles[i]&&step.title==='Explore this feature')step.title=titles[i]});
+ const [active,setActive]=useState(0);const root=useRef<HTMLDivElement>(null);const current=Math.min(active,Math.max(0,steps.length-1));
  useEffect(()=>{const reveal=(event?:Event)=>{const target=(event?.type==='crab-navigate'||event?.type==='crab-belief-navigate')?(event as CustomEvent<string>).detail:decodeURIComponent(location.hash.slice(1));if(!target)return;const el=document.getElementById(target);if(!el||!root.current?.contains(el))return;const page=el.closest<HTMLElement>('[data-guided-step]');if(page)setActive(Number(page.dataset.guidedStep))};window.addEventListener('crab-belief-navigate',reveal);window.addEventListener('hashchange',reveal);window.addEventListener('crab-navigate',reveal);reveal();return()=>{window.removeEventListener('crab-belief-navigate',reveal);window.removeEventListener('hashchange',reveal);window.removeEventListener('crab-navigate',reveal)}},[]);
  useEffect(()=>{root.current?.querySelectorAll<HTMLMediaElement>('[hidden] video,[hidden] audio').forEach(m=>m.pause());window.dispatchEvent(new Event('resize'))},[current]);
  function go(index:number){setActive(index);root.current?.scrollIntoView({block:'start',behavior:'auto'})}
  if(!steps.length)return null;
- return <div ref={root} className="crab-guided-stage"><nav className="crab-guided-navigation" aria-label={label}><div><small>{label} · {current+1} of {steps.length}</small><label>Focus on <select aria-label={'Choose '+label.toLowerCase()+' feature'} value={current} onChange={e=>go(Number(e.target.value))}>{steps.map((s,i)=><option key={i} value={i}>{i+1}. {s.title}</option>)}</select></label></div><div><button disabled={!current} onClick={()=>go(current-1)} aria-label="Previous feature">← Previous</button><button disabled={current===steps.length-1} onClick={()=>go(current+1)}>Next →</button></div></nav>{steps.map((s,i)=><div key={i} data-guided-step={i} hidden={current!==i} className="crab-guided-page">{s.nodes}</div>)}<footer className="crab-guided-next"><span>{current===steps.length-1?'You have reached the end of this guide.':'Up next: '+steps[current+1].title}</span>{current<steps.length-1&&<button onClick={()=>go(current+1)}>Continue →</button>}</footer></div>
+ return <div ref={root} className="crab-guided-stage">
+  {steps.length>1&&<nav className="crab-guided-navigation" aria-label={label}>
+   <div><button disabled={!current} onClick={()=>go(current-1)} aria-label="Previous feature">←</button>
+   <span aria-live="polite">{current+1} / {steps.length}</span>
+   <button disabled={current===steps.length-1} onClick={()=>go(current+1)} aria-label="Next feature">→</button></div>
+  </nav>}
+  {steps.map((step,index)=><div key={index} data-guided-step={index} hidden={current!==index} className="crab-guided-page">{step.nodes}</div>)}
+ </div>;
 }

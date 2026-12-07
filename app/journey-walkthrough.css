@@ -1,0 +1,111 @@
+.jw-highlight {
+  position:fixed;
+  z-index:2010;
+  border:2px solid #ffe19b;
+  border-radius:10px;
+  box-shadow:0 0 0 200vmax #08061161,0 0 15px #f6d58f75;
+  pointer-events:none;
+}
+.jw-coach,.jw-resume {
+  --jw-surface:#211831;
+  --jw-line:#59476e;
+  --jw-muted:#cbbfda;
+  --jw-accent:#e6ccff;
+  position:fixed;
+  z-index:2011;
+  bottom:max(18px,env(safe-area-inset-bottom));
+  left:max(18px,env(safe-area-inset-left));
+  color:#fcf8ff;
+  background:var(--jw-surface);
+  border:1px solid var(--jw-line);
+  border-radius:16px;
+  box-shadow:0 12px 36px #08051490;
+  font:500 14px/1.45 system-ui,sans-serif;
+}
+.jw-coach {
+  box-sizing:border-box;
+  width:min(368px,calc(100% - 36px));
+  max-height:calc(100dvh - 90px);
+  overflow:auto;
+  padding:14px 15px 12px;
+}
+.jw-coach[data-top=true] { top:76px;bottom:auto; }
+.jw-coach[data-right=true] { right:max(74px,env(safe-area-inset-right));left:auto; }
+.jw-coach header,.jw-actions,.jw-resume { display:flex;align-items:center;gap:8px; }
+.jw-coach header { color:var(--jw-muted);font-size:12px;font-weight:650; }
+.jw-coach header span:first-child { margin-right:auto;color:#f0e4ff; }
+.jw-coach header span:nth-child(2) { font-variant-numeric:tabular-nums; }
+.jw-sections {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  list-style:none;
+  padding:0;
+  margin:9px 0 13px;
+}
+.jw-sections li {
+  min-width:0;
+  border-radius:5px;
+  border-bottom:2px solid #614c78;
+  color:var(--jw-muted);
+}
+.jw-coach .jw-sections button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  width:100%;
+  min-height:34px;
+  padding:6px 1px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font-size:11px;
+}
+.jw-sections li svg { flex:none; }
+.jw-sections li[data-status=visited] { color:#ddedf2;border-color:#9cbfbe; }
+.jw-sections li[data-status=current] {
+  background:#3d2b56;
+  border-color:#e4bdff;
+  color:#fff1ff;
+  font-weight:700;
+}
+.jw-copy { animation:jw-enter 160ms ease-out both; }
+@keyframes jw-enter { from { opacity:0;translate:0 3px; } to { opacity:1;translate:0 0; } }
+.jw-coach h2 { margin:0 0 5px;color:inherit;font:650 20px/1.17 system-ui,sans-serif;letter-spacing:-.02em; }
+.jw-coach h2:focus { outline:none; }
+.jw-coach p { margin:0 0 11px;color:#e5dced;font-size:13px;line-height:1.5; }
+.jw-coach .jw-result { padding:7px 9px;border-left:2px solid #aa88cf;background:#2d2140;color:#ecdafa;font-size:12px;line-height:1.42; }
+.jw-coach .jw-scene-status { margin:0 0 9px;color:#f6dfaf;font-size:12px; }
+.jw-actions { border-top:1px solid #4a395e;padding-top:8px; }
+.jw-coach button,.jw-resume button {
+  display:inline-flex;
+  gap:5px;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:5px 9px;
+  border:1px solid #73568e;
+  border-radius:8px;
+  background:#30223f;
+  color:#fff;
+  font:650 12px system-ui,sans-serif;
+  cursor:pointer;
+}
+.jw-coach header button { border:0;padding:4px 7px;min-height:32px;background:transparent; }
+.jw-coach .jw-quiet { margin-right:auto;border-color:transparent;background:transparent;color:var(--jw-muted); }
+.jw-coach .jw-next { background:var(--jw-accent);border-color:var(--jw-accent);color:#24153a;padding-inline:12px; }
+.jw-coach button:not(:disabled):hover,.jw-resume button:hover { filter:brightness(1.17); }
+.jw-coach button:disabled { opacity:.48;cursor:default; }
+.jw-coach button:focus-visible,.jw-resume button:focus-visible { outline:2px solid #ffe19b;outline-offset:2px; }
+.jw-resume { padding:6px; }
+.jo-tour-start { display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:12px 0; }
+.jo-tour-start small { color:#c9d9c8; }
+@media(max-width:480px) {
+  .jw-coach,.jw-resume { bottom:max(10px,env(safe-area-inset-bottom));left:max(10px,env(safe-area-inset-left)); }
+  .jw-coach { width:calc(100% - 20px);padding:11px 12px 10px; }
+  .jw-coach[data-top=true] { top:68px; }
+  .jw-coach h2 { font-size:18px; }
+  .jw-coach .jw-sections button { gap:4px;font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) { .jw-copy { animation:none; } }

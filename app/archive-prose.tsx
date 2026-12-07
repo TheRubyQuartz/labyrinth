@@ -1,7 +1,5 @@
-import {useRef,useState} from 'react';
 import type {ReactNode} from 'react';
-import {List} from 'lucide-react';
-import {Sheet,SheetTrigger,SheetContent,SheetHeader,SheetTitle,SheetDescription} from '@/components/ui/sheet';
+import {OverviewContents} from './overview-contents';
 import {MergedCrabArticle,MergedCrabContents} from './crab-merged';
 import {FullCrabReferences} from './crab-full';
 import content from './archive-articles.json';
@@ -14,14 +12,32 @@ const flatten=(sections:Section[]):Section[]=>sections.flatMap(section=>[section
 const sourcesFor=(id:string)=>Array.from(new Set(flatten(articles[id]||[]).flatMap(section=>section.sources)));
 const anchor=(id:string)=>'article-'+id;
 
-export function ArticleContents({id}:{id:string}){
-  const [open,setOpen]=useState(false);
-  const destination=useRef<string|null>(null);
-  function link(target:string,label:string){return <a href={'#'+target} onClick={e=>{e.preventDefault();destination.current=target;setOpen(false)}}>{label}</a>}
-  function links(sections:Section[]){return <ul>{sections.map(section=><li key={section.id}>{section.children.length?<details open><summary>{link(anchor(section.id),section.title)}</summary>{links(section.children)}</details>:link(anchor(section.id),section.title)}</li>)}</ul>}
-  return <Sheet open={open} onOpenChange={setOpen}><SheetTrigger className="contents-trigger"><List size={18}/>Contents</SheetTrigger><SheetContent side="left" className="contents-panel" onCloseAutoFocus={e=>{if(destination.current){e.preventDefault();const target=destination.current;destination.current=null;window.history.replaceState({},'',window.location.pathname+window.location.search+'#'+target);if(id==='SP-001'){window.dispatchEvent(new CustomEvent('crab-navigate',{detail:target}));return;}const element=document.getElementById(target);if(element){element.tabIndex=-1;element.focus({preventScroll:true});element.scrollIntoView({block:'start'})}}}}><SheetHeader><SheetTitle>Contents</SheetTitle><SheetDescription>Jump to a section. Use the arrows to expand or collapse subsections.</SheetDescription></SheetHeader><nav className="article-toc" aria-label="Article contents">{link('article-title','(Top)')}{id==='SP-001'?<MergedCrabContents link={link}/>:links(articles[id]||[])}{id!=='SP-001'&&<ul><li>{link('movement','Movement & location')}</li><li>{link('interactive','Interactive graphic')}</li><li>{link('ecology','Ecological context')}</li><li>{link('assessments','Assessments')}</li><li>{link('history','Measurements & history')}</li></ul>}<div className="contents-end">{link('article-see-also','See also')}{link('article-references','References')}{link('article-external-links','External links')}</div></nav></SheetContent></Sheet>;
+export function ArticleContents({id}: {id: string}) {
+  const crab = id === 'SP-001';
+  return <OverviewContents onNavigate={crab ? target => dispatchEvent(new CustomEvent('crab-navigate', {detail: target})) : undefined}>
+    {link => {
+      function links(sections: Section[]) {
+        return <ul>{sections.map(section => <li key={section.id}>{section.children.length
+          ? <details><summary>{link(anchor(section.id), section.title)}</summary>{links(section.children)}</details>
+          : link(anchor(section.id), section.title)}</li>)}</ul>;
+      }
+      return <>
+        {link('article-title', 'Top')}
+        {crab ? <MergedCrabContents link={link}/> : <>
+          {links(articles[id] || [])}
+          <ul>
+            <li>{link('movement', 'Movement & location')}</li>
+            <li>{link('interactive', 'Observations')}</li>
+            <li>{link('ecology', 'Ecology')}</li>
+            <li>{link('assessments', 'Assessments')}</li>
+            <li>{link('history', 'Measurements & history')}</li>
+          </ul>
+        </>}
+        <div className="contents-end">{link('article-see-also', 'Related records')}{link('article-references', 'References')}{link('article-external-links', 'External links')}</div>
+      </>;
+    }}
+  </OverviewContents>;
 }
-
 export function ArticleProse({id,slots}:{id:string;slots?:Partial<Record<string,ReactNode>>}){
  const sources=sourcesFor(id);
  function section(item:Section,depth:number){
