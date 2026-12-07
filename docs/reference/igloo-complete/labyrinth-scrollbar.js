@@ -1,4 +1,4 @@
-import {homeNavigation} from './labyrinth-home-navigation.js?v=db20312acbed';
+import {homeNavigation} from './labyrinth-home-navigation.js?v=d93d1c891e76';
 
 export function installSceneScrollbar(controller) {
   if (document.querySelector('.lab-scene-scrollbar')) return;

@@ -1,5 +1,5 @@
-import {installExpeditionCarousel} from './labyrinth-expedition-carousel.js?v=db20312acbed';
-import {networkOwnsHomepageOverlay} from './labyrinth-home-navigation.js?v=db20312acbed';
+import {installExpeditionCarousel} from './labyrinth-expedition-carousel.js?v=d93d1c891e76';
+import {networkOwnsHomepageOverlay} from './labyrinth-home-navigation.js?v=d93d1c891e76';
 // Personal plans share the existing homepage calendar's storage schema.
 const records=[
  ['SP-001','Blue crab','Tangier Sound','Species'],['SP-002','Eastern oyster','Harris Creek','Species'],
@@ -10,8 +10,8 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
 const download=(content,type,name)=>{const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 export function createExpeditionScene({Base,Background,Vector,Mesh,Material,Points,Geometry,Attribute,ParticleVolume,Tween,geometry,time,element,button,overlay,sceneNumber}){
- const css=document.createElement('link');css.rel='stylesheet';css.href='/labyrinth/reference/igloo-complete/labyrinth-expedition.css?v=db20312acbed';document.head.append(css);
- const fireCss=document.createElement('link');fireCss.rel='stylesheet';fireCss.href='/labyrinth/reference/igloo-complete/labyrinth-fire.css?v=db20312acbed';document.head.append(fireCss);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='/labyrinth/reference/igloo-complete/labyrinth-expedition.css?v=d93d1c891e76';document.head.append(css);
+ const fireCss=document.createElement('link');fireCss.rel='stylesheet';fireCss.href='/labyrinth/reference/igloo-complete/labyrinth-fire.css?v=d93d1c891e76';document.head.append(fireCss);
  return class Expedition extends Base{
   get isSceneVisible(){return this._visible||false}set isSceneVisible(v){this._visible=v;if(!v&&this.ui){this.ui.hidden=true;this.hud.hidden=true;this.editorOpen=false}}
   get controlsActive(){return this.isSceneVisible&&networkOwnsHomepageOverlay(this.controller)&&!this.controller.isDetailOpen;}

@@ -1,5 +1,5 @@
-import {installVolcano} from './labyrinth-volcano.js?v=db20312acbed';
-import {openHomeDestination} from './labyrinth-home-navigation.js?v=db20312acbed';
+import {installVolcano} from './labyrinth-volcano.js?v=d93d1c891e76';
+import {openHomeDestination} from './labyrinth-home-navigation.js?v=d93d1c891e76';
 export function installExpeditionCarousel(scene,{Points,Geometry,Attribute,Material,Vector,Tween,time,element,button,overlay,sceneNumber}){
  const updateVolcano=installVolcano(scene,{Points,Geometry,Attribute,Material,Mesh:scene.book.constructor});
  const names=['Post','Share','Collaborate'];scene.selectedExhibit=0;scene.carouselPosition=0;

@@ -1,5 +1,5 @@
 // Labyrinth content adapter. The attributed reference renderer owns motion, VFX and sound.
-import {openHomeDestination} from './labyrinth-home-navigation.js?v=db20312acbed';
+import {openHomeDestination} from './labyrinth-home-navigation.js?v=d93d1c891e76';
 const skillsUrl=new URL('./labyrinth-skills.json',import.meta.url);
 const portfolioSkills=await fetch(skillsUrl).then(response=>response.ok?response.json():[]).catch(()=>[]);
 const appRoot=new URL('../../',import.meta.url);
