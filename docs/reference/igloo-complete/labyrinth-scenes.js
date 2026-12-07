@@ -1,9 +1,9 @@
-import {archiveFinderTools} from './labyrinth-archive-finder.js?v=b5690c79e78b';
-import {createHomepageGlobe} from './homepage-globe.js?v=b5690c79e78b';
-const searchStyles=document.createElement('link');searchStyles.rel='stylesheet';searchStyles.href=new URL('./globe-search.css?v=b5690c79e78b',import.meta.url).href;document.head.append(searchStyles);
-import {createExpeditionScene} from './labyrinth-expedition.js?v=b5690c79e78b';
-import {installSceneScrollbar} from './labyrinth-scrollbar.js?v=b5690c79e78b';
-import {homeNavigation,openHomeDestination} from './labyrinth-home-navigation.js?v=b5690c79e78b';
+import {archiveFinderTools} from './labyrinth-archive-finder.js?v=4572aa1686b7';
+import {createHomepageGlobe} from './homepage-globe.js?v=4572aa1686b7';
+const searchStyles=document.createElement('link');searchStyles.rel='stylesheet';searchStyles.href=new URL('./globe-search.css?v=4572aa1686b7',import.meta.url).href;document.head.append(searchStyles);
+import {createExpeditionScene} from './labyrinth-expedition.js?v=4572aa1686b7';
+import {installSceneScrollbar} from './labyrinth-scrollbar.js?v=4572aa1686b7';
+import {homeNavigation,openHomeDestination} from './labyrinth-home-navigation.js?v=4572aa1686b7';
 const projectCatalog=new URL('./labyrinth-projects.json',import.meta.url);
 const readCatalog=url=>fetch(url).then(response=>response.ok?response.json():[]).catch(()=>[]);
 const archiveCatalog=readCatalog(new URL('./labyrinth-archive-catalog.json',import.meta.url));
@@ -15,7 +15,7 @@ let activeProject;
 try{activeProject=globeProjects.find(project=>project.id===sessionStorage.getItem(homeProjectKey));}catch{}
 // New content scenes use the reference compositor, camera, frost, sound and transition pipeline.
 export function createLabyrinthScenes({Base,Cubes,Cube,Opening,Entry,Background,Mesh,Material,Vector,Color,Points,Geometry,Attribute,ParticleVolume,Tween,geometry,textures,events,time,config}){
- const css=document.createElement('link');css.rel='stylesheet';css.href='/labyrinth/reference/igloo-complete/labyrinth-scenes.css?v=b5690c79e78b';document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='/labyrinth/reference/igloo-complete/labyrinth-scenes.css?v=4572aa1686b7';document.head.append(css);
  const element=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
  function destination(params,hash=''){
   const url=new URL('../../',import.meta.url);
