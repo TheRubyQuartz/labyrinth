@@ -3,7 +3,7 @@ import {createHomepageGlobe} from './homepage-globe.js';
 const searchStyles=document.createElement('link');searchStyles.rel='stylesheet';searchStyles.href=new URL('./globe-search.css',import.meta.url).href;document.head.append(searchStyles);
 import {createExpeditionScene} from './labyrinth-expedition.js';
 import {installSceneScrollbar} from './labyrinth-scrollbar.js';
-import {homeNavigation,openHomeDestination} from './labyrinth-home-navigation.js';
+import {homeNavigation,networkOwnsHomepageOverlay,openHomeDestination} from './labyrinth-home-navigation.js';
 const projectCatalog=new URL('./labyrinth-projects.json',import.meta.url);
 const readCatalog=url=>fetch(url).then(response=>response.ok?response.json():[]).catch(()=>[]);
 const archiveCatalog=readCatalog(new URL('./labyrinth-archive-catalog.json',import.meta.url));
@@ -65,6 +65,11 @@ export function createLabyrinthScenes({Base,Cubes,Cube,Opening,Entry,Background,
   update(){super.update();for(const pass of this.composer?.passes||[]){if(pass.isIglooColorCorrectionPass&&pass.material?.uniforms?.uLUTIntensity)pass.material.uniforms.uLUTIntensity.value=0;}sandMaterial(this.igloobase?.mesh);const sky=this.sky?.mesh?.material;if(sky&&!sky.userData.oceanReference){sky.userData.oceanReference=true;sky.uniforms.uColor1.value.setRGB(.008,.095,.38);sky.uniforms.uColor2.value.setRGB(.002,.025,.17);sky.uniforms.uIntroColor.value.setRGB(.016,.231,.596);sky.fragmentShader=sky.fragmentShader.replace('float grad = (screenUv.x + screenUv.y) * 0.5;','float grad = clamp(screenUv.y * .85 + screenUv.x * .15, 0.0, 1.0);').replace('grad = pow(grad, 2.0);','grad = pow(grad, 1.15);').replace('vec3 color = mix(color2, color1, grad);','vec3 oceanMid = vec3(0.004, 0.055, 0.30); vec3 color = grad < .58 ? mix(color2, oceanMid, grad/.58) : mix(oceanMid, color1, (grad-.58)/.42);');sky.needsUpdate=true;}this.traverse(object=>{const name=(object.name||'').toLowerCase();if(/igloo|cage|outline|sky/.test(name))return;if(/ground|terrain|patch/.test(name))sandMaterial(object);else if(/mountain/.test(name))underwaterRelief(object);else if(/snow|smoke/.test(name))tintObject(object,'#3c8fc8',.2);});}
  }
  class AirEntry extends Entry{
+  get isSceneVisible(){return super.isSceneVisible;}
+  set isSceneVisible(value){
+   super.isSceneVisible=value;
+   if(!value&&this.workshopCaption)this.workshopCaption.hidden=true;
+  }
   constructor(options){
    super(options);
    this.workshopAction=button('Workshop',()=>{
@@ -80,7 +85,7 @@ export function createLabyrinthScenes({Base,Cubes,Cube,Opening,Entry,Background,
    this.workshopAction.className='lab-scene-action';
    this.workshopAction.dataset.walkthrough='home-workshop';
   }
-  update(){super.update();if(this.workshopCaption)this.workshopCaption.hidden=!this.isSceneVisible||!(homeNavigation.chapter==='workshop'?this.progress>=.33&&this.progress<=.7:this.containerparticles?.UI?.bottom?.box?.visible)||this.controller?.isDetailOpen;const gold=smooth(.48,.64,this.progress);tintObject(this.lightroom?.mesh,'#8b5318',gold);tintObject(this.floor?.mesh,'#704519',gold);tintObject(this.ceilingsmoke?.mesh,'#93622b',gold);tintObject(this.groundsmoke?.mesh,'#a5752d',gold);const u=this.containerparticles?.mesh?.material?.uniforms;if(u?.uColorInitial){u.uColorInitial.value.set('#f1d998');u.uColorLight.value.set('#f5e5ad');u.uColorDark.value.set('#827044');u.uColorFast.value.set('#fff4cf');}}
+  update(){super.update();if(this.workshopCaption)this.workshopCaption.hidden=!this.isSceneVisible||networkOwnsHomepageOverlay(this.controller)||!(homeNavigation.chapter==='workshop'?this.progress>=.33&&this.progress<=.7:this.containerparticles?.UI?.bottom?.box?.visible)||this.controller?.isDetailOpen;const gold=smooth(.48,.64,this.progress);tintObject(this.lightroom?.mesh,'#8b5318',gold);tintObject(this.floor?.mesh,'#704519',gold);tintObject(this.ceilingsmoke?.mesh,'#93622b',gold);tintObject(this.groundsmoke?.mesh,'#a5752d',gold);const u=this.containerparticles?.mesh?.material?.uniforms;if(u?.uColorInitial){u.uColorInitial.value.set('#f1d998');u.uColorLight.value.set('#f5e5ad');u.uColorDark.value.set('#827044');u.uColorFast.value.set('#fff4cf');}}
  }
  function sceneNumber(number){const label=element('span','lab-scene-step',String(number));label.setAttribute('aria-label','Journey step '+number+' of 4');return label}
  function button(label,callback){const b=element('button','',label);b.type='button';b.addEventListener('click',e=>{e.stopPropagation();callback()});return b}

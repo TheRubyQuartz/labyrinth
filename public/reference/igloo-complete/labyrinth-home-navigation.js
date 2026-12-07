@@ -7,6 +7,12 @@ export const homeNavigation={
   active:true,
 };
 
+export function networkOwnsHomepageOverlay(controller) {
+  // The compositor blends both scenes, but only the scene at the viewport center owns the controls.
+  const network=controller.scrollComposers?.at(-1)?.passes[0]?.scene;
+  return Number.isFinite(network?.__top) && controller.scroll.y+.5>=network.__top;
+}
+
 export function openHomeDestination(href) {
   if (homeNavigation.managed) {
     parent.postMessage({source:'labyrinth-igloo',type:'navigate',href:String(href)},location.origin);

@@ -1,5 +1,5 @@
-import {installVolcano} from './labyrinth-volcano.js?v=4572aa1686b7';
-import {openHomeDestination} from './labyrinth-home-navigation.js?v=4572aa1686b7';
+import {installVolcano} from './labyrinth-volcano.js?v=db20312acbed';
+import {openHomeDestination} from './labyrinth-home-navigation.js?v=db20312acbed';
 export function installExpeditionCarousel(scene,{Points,Geometry,Attribute,Material,Vector,Tween,time,element,button,overlay,sceneNumber}){
  const updateVolcano=installVolcano(scene,{Points,Geometry,Attribute,Material,Mesh:scene.book.constructor});
  const names=['Post','Share','Collaborate'];scene.selectedExhibit=0;scene.carouselPosition=0;
@@ -19,7 +19,7 @@ export function installExpeditionCarousel(scene,{Points,Geometry,Attribute,Mater
  function select(i){scene.selectedExhibit=(i+names.length)%names.length;if(scene.originalParticles){const p=scene.originalParticles,u=p.mesh.computationMaterial.uniforms;p.currentLink=scene.selectedExhibit;u.tVolume.value=p.vdbs[p.currentLink];u.uVolumeScale.value=p.vdbScales[p.currentLink];u.uRotation.value=Math.PI*1.5;Tween.fromTo(u.uAdditionalNoise,{value:1},{value:0,duration:.5,ease:"power2.inOut",overwrite:true});}tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===scene.selectedExhibit)));}
  scene.selectExhibit=select;select(0);
  let drag=null,lastWheel=0;
- const active=()=>scene.isSceneVisible&&scene.progress>.3&&scene.progress<.83&&!scene.editorOpen;
+ const active=()=>scene.controlsActive&&!scene.editorOpen;
  addEventListener('pointermove',e=>{scene.pointer={x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2}});
  addEventListener('pointerdown',e=>{if(active()&&!e.target.closest('button,a,input,textarea'))drag=[e.clientX,e.clientY]},true);
  addEventListener('pointerup',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=null;if(!active())return;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.35){e.stopImmediatePropagation();select(scene.selectedExhibit-Math.sign(dx));return}if(Math.hypot(dx,dy)<7&&!e.target.closest('button,a,input,textarea')){const origin=new Vector().setFromMatrixPosition(scene.camera.matrixWorld),direction=new Vector(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2,.5).unproject(scene.camera).sub(origin).normalize(),p=origin.clone().addScaledVector(direction,-origin.z/direction.z),m=scene.models[scene.selectedExhibit];if(Math.abs(p.x-m.position.x)<(scene.selectedExhibit===1?1.1:2.1)*m.scale.x&&Math.abs(p.y-m.position.y)<1.5*m.scale.y)activate()}},true);
