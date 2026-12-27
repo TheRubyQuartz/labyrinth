@@ -9,6 +9,7 @@ import {navigateWalkthrough,readWalkthrough,walkthroughChange,walkthroughDestina
 import './globals.css';
 import './site-theme.css';
 
+const LabyrinthPurpose = lazy(() => import('./labyrinth-purpose'));
 const PersonalVault = lazy(() => import('./personal-vault'));
 const Projects = lazy(() => import('./conservation-journey'));
 const Login = lazy(() => import('./journey-login'));
@@ -81,7 +82,13 @@ function App() {
   const network = view === 'social' || view === 'network';
   const savedSection = network ? 'network' : view === 'projects' || view === 'workshop' ? view : undefined;
   let page;
-  if (view === 'personal' || (!location.search && !tour)) page = <PersonalVault key={profile.id} profileId={profile.id}/>;
+  if (view === 'theology' || (!location.search && !tour)) page = <LabyrinthPurpose key={profile.id+':theology'} area="theology" profileId={profile.id}/>;
+  else if (view === 'discernment') page = <LabyrinthPurpose key={profile.id+':ethics'} area="ethics" profileId={profile.id}/>;
+  else if (view === 'influence') page = <LabyrinthPurpose key={profile.id+':network'} area="network" profileId={profile.id}/>;
+  else if (view === 'training') page = <LabyrinthPurpose key={profile.id+':workshop'} area="workshop" profileId={profile.id}/>;
+  else if (view === 'exploration') page = <LabyrinthPurpose key={profile.id+':archive'} area="archive" profileId={profile.id}/>;
+  else if (view === 'appendix') page = <LabyrinthPurpose key={profile.id+':appendix'} area="appendix" profileId={profile.id}/>;
+  else if (view === 'personal') page = <PersonalVault key={profile.id} profileId={profile.id}/>;
   else if (view === 'home') page = undefined;
   else if (view === 'projects' || view === 'progress' || view === 'onboarding') page = <Projects/>;
   else if (view === 'about') page = <SiteAbout/>;

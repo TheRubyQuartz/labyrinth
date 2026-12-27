@@ -59,7 +59,7 @@ export default function PersonalVault({profileId}:{profileId:string}){
  const [items,setItems]=useState<VaultItem[]>(()=>completeFolders([])),[selected,setSelected]=useState(''),[expanded,setExpanded]=useState<Set<string>>(new Set()),[query,setQuery]=useState(''),[imported,setImported]=useState(0),[busy,setBusy]=useState(true),[status,setStatus]=useState(''),[raw,setRaw]=useState(false);
  const [folderOpen,setFolderOpen]=useState(false),[folderPaths,setFolderPaths]=useState('');
  const input=useRef<HTMLInputElement>(null);
- useEffect(()=>{let active=true;setBusy(true);readVault(profileId).then(state=>{if(active&&state){setItems(completeFolders(state.items));setImported(state.imported);}}).catch(()=>{if(active)setStatus('Unable to open the saved vault on this device.');}).finally(()=>{if(active)setBusy(false);});return()=>{active=false;};},[profileId]);
+ useEffect(()=>{let active=true;setBusy(true);readVault(profileId).then(state=>{if(active&&state){setItems(completeFolders(state.items));setImported(state.imported);try{const key='labyrinth-source-open:'+profileId;const source=sessionStorage.getItem(key);if(source&&state.items.some(item=>item.path===source)){sessionStorage.removeItem(key);open(source);}}catch{}}}).catch(()=>{if(active)setStatus('Unable to open the saved vault on this device.');}).finally(()=>{if(active)setBusy(false);});return()=>{active=false;};},[profileId]);
  const fileCount=items.filter(x=>x.kind==='file').length;
  const folderCount=items.filter(x=>x.kind==='folder').length;
  const current=items.find(item=>item.path===selected);

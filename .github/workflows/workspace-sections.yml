@@ -19,6 +19,10 @@ on:
       - 'app/main.tsx'
       - 'app/primary-navigation.tsx'
       - 'app/personal-vault*'
+      - 'app/labyrinth-purpose*'
+      - 'app/labyrinth-architecture.ts'
+      - 'app/primary-navigation.css'
+      - 'tests/labyrinth-architecture.test.mjs'
       - 'tests/personal-vault.test.mjs'
       - 'tests/conservation-workspace.test.mjs'
       - '.github/workflows/workspace-sections.yml'
@@ -39,7 +43,7 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Check conservation planning and workspace storage
-        run: node --test tests/conservation-workspace.test.mjs tests/personal-vault.test.mjs
+        run: node --test tests/conservation-workspace.test.mjs tests/personal-vault.test.mjs tests/labyrinth-architecture.test.mjs
       - run: npm ci
       - run: npm run build
       - name: Save published build
