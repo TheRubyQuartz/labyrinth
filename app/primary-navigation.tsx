@@ -12,6 +12,8 @@ export const archiveDestinations = [
 function currentSection(active?:string) {
   const params=new URLSearchParams(location.search);
   const view=active ?? params.get('view');
+  if (view==='personal' || (!view && !location.search)) return 'personal';
+  if (view==='home') return 'home';
   if (view==='social' || view==='network') return 'social';
   if (view==='progress' || view==='onboarding' || view==='login') return 'progress';
   if (view==='projects' || view==='workshop' || view==='about') return view;
@@ -29,6 +31,7 @@ export function PrimaryNavigation({active}: {active?:string}) {
   const section=currentSection(active);
   const context=journeyContext();
   const tabs=[
+    {id:'personal',label:'Personal',href:'?view=personal'},
     {id:'projects',label:'Projects',href:'?view=projects'},
     {id:'archive',label:'Archive',href:'?view=archive'+context},
     {id:'workshop',label:'Workshop',href:'?view=workshop'+context},
@@ -45,7 +48,8 @@ export function SiteHeader({active}: {active?:string}) {
   const context=journeyContext();
   const section=currentSection(active);
   const destinations=[
-    {id:'home',label:'Homepage',href:'./'},
+    {id:'personal',label:'Personal workspace',href:'?view=personal'},
+    {id:'home',label:'Interactive world',href:'?view=home'},
     {id:'projects',label:'Project',href:'?view=projects'},
     {id:'archive',label:'Archive',href:'?view=archive'+context,children:archiveDestinations.map(link=>({...link,href:link.href+context}))},
     {id:'workshop',label:'Workshop',href:'?view=workshop'+context},

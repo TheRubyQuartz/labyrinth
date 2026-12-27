@@ -9,6 +9,7 @@ import {navigateWalkthrough,readWalkthrough,walkthroughChange,walkthroughDestina
 import './globals.css';
 import './site-theme.css';
 
+const PersonalVault = lazy(() => import('./personal-vault'));
 const Projects = lazy(() => import('./conservation-journey'));
 const Login = lazy(() => import('./journey-login'));
 const WorkshopCourse = lazy(() => import('./workshop-course'));
@@ -80,7 +81,9 @@ function App() {
   const network = view === 'social' || view === 'network';
   const savedSection = network ? 'network' : view === 'projects' || view === 'workshop' ? view : undefined;
   let page;
-  if (view === 'projects' || view === 'progress' || view === 'onboarding') page = <Projects/>;
+  if (view === 'personal' || (!location.search && !tour)) page = <PersonalVault key={profile.id} profileId={profile.id}/>;
+  else if (view === 'home') page = undefined;
+  else if (view === 'projects' || view === 'progress' || view === 'onboarding') page = <Projects/>;
   else if (view === 'about') page = <SiteAbout/>;
   else if (view === 'map' && !params.has('entry')) page = <ArchiveMap/>;
   else if (view === 'workshop' && tab !== 'academy') {
