@@ -1,7 +1,6 @@
 import {ChevronDown, Compass, Menu, X} from 'lucide-react';
 import {useRef} from 'react';
-import {readWalkthrough} from './journey-walkthrough-state';
-import {activeDeviceProfile,activeJourneyId} from './journey-profile-storage';
+import {activeJourneyId} from './journey-profile-storage';
 import './primary-navigation.css';
 
 export const archiveDestinations = [
@@ -13,13 +12,7 @@ export const archiveDestinations = [
 function currentSection(active?:string) {
   const params=new URLSearchParams(location.search);
   const view=active ?? params.get('view');
-  if (view==='theology') return 'theology';
-  if (view==='discernment' || view==='ethics') return 'ethics';
-  if (view==='skills') return 'skills';
-  if (view==='appendix' || view==='personal') return 'appendix';
-  if (view==='influence') return 'social';
-  if (view==='training') return 'workshop';
-  if (view==='exploration') return 'archive';
+  if (view==='personal' || (!view && !location.search)) return 'personal';
   if (view==='home') return 'home';
   if (view==='social' || view==='network') return 'social';
   if (view==='progress' || view==='onboarding' || view==='login') return 'progress';
@@ -37,20 +30,12 @@ function journeyContext() {
 export function PrimaryNavigation({active}: {active?:string}) {
   const section=currentSection(active);
   const context=journeyContext();
-  const profile=activeDeviceProfile();
-  const guided=profile&&readWalkthrough(profile.id);
-  const tabs=guided?[
+  const tabs=[
+    {id:'personal',label:'Personal',href:'?view=personal'},
     {id:'projects',label:'Projects',href:'?view=projects'},
     {id:'archive',label:'Archive',href:'?view=archive'+context},
     {id:'workshop',label:'Workshop',href:'?view=workshop'+context},
     {id:'social',label:'Network',href:'?view=social'+context},
-  ]:[
-    {id:'theology',label:'Theology',href:'?view=theology'},
-    {id:'ethics',label:'Goodness & Evil',href:'?view=discernment'},
-    {id:'social',label:'Network',href:'?view=influence'},
-    {id:'workshop',label:'Workshop',href:'?view=training'},
-    {id:'archive',label:'Archive',href:'?view=exploration'},
-    {id:'skills',label:'Skills',href:'?view=skills'},
   ];
 
   return <nav className="lab-primary-tabs" aria-label="Primary navigation">
@@ -63,15 +48,13 @@ export function SiteHeader({active}: {active?:string}) {
   const context=journeyContext();
   const section=currentSection(active);
   const destinations=[
-    {id:'theology',label:'Theology',href:'?view=theology',children:[{label:'Devotions',href:'?view=theology&section=Devotions'},{label:'Scripture study',href:'?view=theology&section=Scripture%20study'},{label:'Calendar',href:'?view=theology&section=Calendar'}]},
-    {id:'ethics',label:'Goodness & Evil',href:'?view=discernment'},
-    {id:'social',label:'Network · Influence',href:'?view=influence',children:['Inspirations','Beliefs','Sources','Steps','Successes','Allies','Rivals','Unknowns','Profiles'].map(label=>({label,href:'?view=influence&section='+encodeURIComponent(label)})).concat([{label:'Social network',href:'?view=social'+context}])},
-    {id:'workshop',label:'Workshop · Training',href:'?view=training',children:['Competencies','Essences','Metaphysical','Material','Mystical','Education','Extrication','Emulation','Offshoots'].map(label=>({label,href:'?view=training&section='+encodeURIComponent(label)})).concat([{label:'Classroom and skill trees',href:'?view=workshop'+context},{label:'Conservation projects',href:'?view=projects'}])},
-    {id:'archive',label:'Archive · Exploration',href:'?view=exploration',children:['Expeditions','Discoveries','Fables','Frontiers','Fictions','Tech','Lives','Worlds','Occasions'].map(label=>({label,href:'?view=exploration&section='+encodeURIComponent(label)})).concat([{label:'Research archive',href:'?view=archive'+context},...archiveDestinations.map(link=>({...link,href:link.href+context}))])},
-    {id:'skills',label:'Set 2 · 24 Skills',href:'?view=skills'},
-    {id:'appendix',label:'Set 3 · Structure',href:'?view=appendix',children:[{label:'Tables',href:'?view=appendix&section=Tables'},{label:'Tags',href:'?view=appendix&section=Tags'},{label:'Templates',href:'?view=appendix&section=Templates'},{label:'Private source library',href:'?view=personal'}]},
+    {id:'personal',label:'Personal workspace',href:'?view=personal'},
     {id:'home',label:'Interactive world',href:'?view=home'},
-    {id:'progress',label:'Journey profile',href:'?view=progress'},
+    {id:'projects',label:'Project',href:'?view=projects'},
+    {id:'archive',label:'Archive',href:'?view=archive'+context,children:archiveDestinations.map(link=>({...link,href:link.href+context}))},
+    {id:'workshop',label:'Workshop',href:'?view=workshop'+context},
+    {id:'social',label:'Network',href:'?view=social'+context},
+    {id:'progress',label:'Profile',href:'?view=progress'},
     {id:'about',label:'About',href:'?view=about'},
   ];
 

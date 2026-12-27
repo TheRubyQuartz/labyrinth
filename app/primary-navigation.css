@@ -75,7 +75,3 @@
   .lab-header-actions { grid-column:2; grid-row:1; }
   .lab-destination-dialog { top:90px; max-height:calc(100dvh - 102px); }
 }
-
-.lab-primary-tabs{min-width:0;gap:clamp(7px,1.6vw,22px)}
-@media(max-width:850px){.lab-site-header{grid-template-columns:auto 1fr;grid-template-rows:auto auto;padding-inline:12px}.lab-site-header>.lab-primary-tabs{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;max-width:100%;gap:clamp(7px,2vw,16px);scrollbar-width:none}.lab-primary-tabs a{font-size:12px;min-height:36px;flex-shrink:0}.lab-header-actions{grid-column:2;grid-row:1}.lab-destination-dialog{top:90px}.lab-site-brand span{display:inline}}
-.lab-primary-tabs{gap:clamp(5px,1.4vw,20px)}.lab-site-header[data-section=skills]{--lab-bar:#152821;--lab-focus:#c7e9af}@media(max-width:900px){.lab-primary-tabs{gap:10px;overflow-x:auto;justify-content:flex-start;max-width:100%}.lab-primary-tabs a{font-size:12px}}
