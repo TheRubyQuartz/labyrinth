@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {SiteHeader} from './primary-navigation';
-import {sections,basename,parent,title,isMarkdown,completeFolders,mergeVault,resolveVaultLink,filterVault,readVault,saveVault,readDirectory,readFolderFiles,type VaultItem} from './personal-vault-model';
+import {sections,basename,parent,title,isMarkdown,isContentPath,completeFolders,mergeVault,resolveVaultLink,filterVault,readVault,saveVault,readDirectory,readFolderFiles,type VaultItem} from './personal-vault-model';
 import './personal-vault.css';
 
 const featureLinks=[['Interactive world','?view=home'],['Projects','?view=projects'],['Exploration & archive','?view=archive'],['Training & simulations','?view=workshop'],['Social network','?view=social'],['My journey','?view=progress']] as const;
@@ -57,6 +57,7 @@ function Note({item,items,open}:{item:VaultItem;items:VaultItem[];open:(path:str
 
 export default function PersonalVault({profileId}:{profileId:string}){
  const [items,setItems]=useState<VaultItem[]>(()=>completeFolders([])),[selected,setSelected]=useState(''),[expanded,setExpanded]=useState<Set<string>>(new Set()),[query,setQuery]=useState(''),[imported,setImported]=useState(0),[busy,setBusy]=useState(true),[status,setStatus]=useState(''),[raw,setRaw]=useState(false);
+ const [folderOpen,setFolderOpen]=useState(false),[folderPaths,setFolderPaths]=useState('');
  const input=useRef<HTMLInputElement>(null);
  useEffect(()=>{let active=true;setBusy(true);readVault(profileId).then(state=>{if(active&&state){setItems(completeFolders(state.items));setImported(state.imported);}}).catch(()=>{if(active)setStatus('Unable to open the saved vault on this device.');}).finally(()=>{if(active)setBusy(false);});return()=>{active=false;};},[profileId]);
  const fileCount=items.filter(x=>x.kind==='file').length;
@@ -77,6 +78,16 @@ export default function PersonalVault({profileId}:{profileId:string}){
   setItems(next);setImported(time);setStatus('Imported '+incoming.filter(x=>x.kind==='file').length+' files. Existing content preserved.');
   try{await navigator.storage?.persist?.();}catch{}
  }
+ async function addFolders(){
+  const paths=[...new Set(folderPaths.split('\n').map(p=>p.trim().replace(/\/$/,'')).filter(Boolean))];
+  if(!paths.length || paths.some(p=>!isContentPath(p) || p.includes('\\') || items.some(i=>i.kind==='file'&&(p===i.path||p.startsWith(i.path+'/'))))){
+   setStatus('Enter valid vault-relative folder paths, one per line.');return;
+  }
+  setBusy(true);setStatus('');
+  try{const next=mergeVault(items,paths.map(path=>({path,kind:'folder'})));await saveVault({profile:profileId,items:next,imported});setItems(next);setFolderPaths('');setFolderOpen(false);setStatus('Folder hierarchy updated. No files changed.');}
+  catch(error){setStatus((error as Error).message);}
+  finally{setBusy(false);}
+ }
  async function pick(){
   setStatus('');
   const picker=(window as unknown as {showDirectoryPicker?:()=>Promise<Parameters<typeof readDirectory>[0]>}).showDirectoryPicker;
@@ -96,10 +107,11 @@ export default function PersonalVault({profileId}:{profileId:string}){
  }
  return <><SiteHeader active="personal"/><main className="pv-shell">
   <header className="pv-heading"><div><p className="pv-eyebrow">Your personal workspace</p><h1>Labyrinth</h1><p>{fileCount} files · {folderCount} folders{imported?' · Imported '+new Date(imported).toLocaleDateString():''}</p></div>
-   <div className="pv-import"><button type="button" className="pv-primary" onClick={pick} disabled={busy}>{busy?'Working…':'Import Obsidian vault'}</button><button type="button" className="pv-secondary" disabled={busy} onClick={()=>input.current?.click()}>Folder upload</button>
+   <div className="pv-import"><button type="button" className="pv-primary" onClick={pick} disabled={busy}>{busy?'Working…':'Import Obsidian vault'}</button><button type="button" className="pv-secondary" disabled={busy} onClick={()=>input.current?.click()}>Folder upload</button><button type="button" className="pv-secondary" disabled={busy} onClick={()=>setFolderOpen(v=>!v)}>Add folders</button>
     <input ref={input} aria-label="Choose Obsidian vault folder" type="file" multiple hidden {...{webkitdirectory:''}} onChange={async event=>{const files=Array.from(event.currentTarget.files??[]);event.currentTarget.value='';if(!files.length)return;setBusy(true);setStatus('');try{await importItems(await readFolderFiles(files));}catch(error){setStatus((error as Error).message);}finally{setBusy(false);}}}/></div>
   </header>
   <p className="pv-privacy">Vault imports stay in this browser's device profile; they are not uploaded to GitHub or synced to a server. Original Obsidian files are never changed.</p>
+  {folderOpen&&<form className="pv-folder-form" onSubmit={event=>{event.preventDefault();void addFolders();}}><label htmlFor="pv-folder-paths">Folder paths (one vault-relative path per line)</label><textarea id="pv-folder-paths" value={folderPaths} rows={5} onChange={event=>setFolderPaths(event.target.value)} placeholder="05 - Journals/Exploration/New folder"/><button type="submit" className="pv-primary" disabled={busy}>Save folders</button></form>}
   {status&&<p className="pv-status" role="status">{status}</p>}
   <div className="pv-layout"><aside className="pv-sidebar" aria-label="Vault folder hierarchy">
     <input className="pv-search" type="search" placeholder="Search titles and note contents" value={query} onChange={e=>setQuery(e.target.value)} aria-label="Search vault"/>
