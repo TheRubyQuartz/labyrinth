@@ -21,6 +21,21 @@ export const domainGroups=[
  {name:'Worlds',items:['Nature','Simulations','Gaming','Theatrics','Bushcraft','Film','Extremes','Literature']},
 ] as const;
 export const subjects:string[]=domainGroups.flatMap(g=>Array.from<string>(g.items));
+export const portfolioPairs=[
+ ['infrastructure','Infrastructure','Infrastructure','Electronics'],
+ ['transport','Transport','Vehicles','Manufacturing'],
+ ['graphics','Graphics','Graphics','Information'],
+ ['community','Community','Society','Commerce'],
+ ['health','Health','Healing','Cuisine'],
+ ['athletics','Athletics','Athletics','Combat'],
+ ['modeling','Modeling','Gaming','Sculpting'],
+ ['art','Art','Animation','Fashion'],
+ ['ecology','Ecology','Nature','Simulations'],
+ ['emergencies','Emergencies','Bushcraft','Extremes'],
+ ['production','Production','Film','Theatrics'],
+ ['composition','Composition','Music','Literature'],
+] as const;
+export function portfolioFor(subject:string){return portfolioPairs.find(pair=>pair[2]===subject||pair[3]===subject);}
 export const regions=['Mediterranean','Oceania','Asia','South America','Africa','Europe','North America','Ancestry'];
 export const facets=['Characters','Devices','Settings'] as const;
 export const workTypes=['Volunteering & Apprenticeships','Contracts & Trials','Commissions & Gigs'];
