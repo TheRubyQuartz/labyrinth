@@ -1,7 +1,7 @@
 import type {VaultItem} from './personal-vault-model';
 
 export type Pillar='network'|'workshop'|'archive';
-export type Area='theology'|'ethics'|Pillar|'appendix';
+export type Area='theology'|'ethics'|Pillar|'skills'|'appendix';
 export type Stage='Prospective'|'Testing'|'Complete';
 export type RecordKind='Devotion'|'Discernment'|'Relationship'|'Argument'|'Profile'|'Skill'|'Example'|'Project'|'Expedition'|'Discovery'|'Lesson'|'Occasion'|'Observation';
 export type JourneyRecord={
@@ -11,12 +11,12 @@ export type Progress={network:number|null;workshop:number|null;archive:number|nu
 export type JourneyState={records:JourneyRecord[];steps:Record<string,boolean>;progress:Progress};
 export const blankJourney:JourneyState={records:[],steps:{},progress:{network:null,workshop:null,archive:null}};
 export const pillars=[
- {id:'network',name:'Network',purpose:'Influence',dimension:'Intimacy',virtue:'Love',questions:'Who · Why',guideline:'Inspirations',outcome:'Relationships',action:'Connect, understand and serve',href:'?view=influence'},
- {id:'workshop',name:'Workshop',purpose:'Training',dimension:'Hierarchy',virtue:'Hope',questions:'What · How',guideline:'Competencies',outcome:'Examples & work',action:'Learn, practice and create',href:'?view=training'},
- {id:'archive',name:'Archive',purpose:'Exploration',dimension:'Proximity',virtue:'Faith',questions:'When · Where',guideline:'Expeditions',outcome:'Journals & inventory',action:'Investigate, experience and preserve',href:'?view=exploration'},
+ {id:'network',name:'Network',purpose:'Influence',dimension:'Intimacy',virtue:'Love',questions:'Who · Why',guideline:'Inspirations',outcome:'Profiles',action:'Connect, understand and serve',href:'?view=influence'},
+ {id:'workshop',name:'Workshop',purpose:'Training',dimension:'Hierarchy',virtue:'Hope',questions:'What · How',guideline:'Competencies',outcome:'Offshoots',action:'Learn, practice and create',href:'?view=training'},
+ {id:'archive',name:'Archive',purpose:'Exploration',dimension:'Proximity',virtue:'Faith',questions:'When · Where',guideline:'Expeditions',outcome:'Occasions',action:'Investigate, experience and preserve',href:'?view=exploration'},
 ] as const;
 export const domainGroups=[
- {name:'States / Tech',items:['Society','Graphics','Commerce','Manufacturing','Information','Vehicles','Electronics','Infrastructure']},
+ {name:'Tech',items:['Society','Graphics','Commerce','Manufacturing','Information','Vehicles','Electronics','Infrastructure']},
  {name:'Lives',items:['Athletics','Sculpting','Cuisine','Animation','Combat','Music','Healing','Fashion']},
  {name:'Worlds',items:['Nature','Simulations','Gaming','Theatrics','Bushcraft','Film','Extremes','Literature']},
 ] as const;
@@ -42,45 +42,60 @@ export const workTypes=['Volunteering & Apprenticeships','Contracts & Trials','C
 export const alignment=['Allies','Rivals','Unknowns'];
 export const profileTypes=['Scholars','Warriors','Creatives'];
 export const stageList:Stage[]=['Prospective','Testing','Complete'];
-export const routeFor=(area:Area)=>area==='network'?'?view=influence':area==='workshop'?'?view=training':area==='archive'?'?view=exploration':area==='ethics'?'?view=discernment':area==='appendix'?'?view=appendix':'?view=theology';
+export const routeFor=(area:Area)=>area==='network'?'?view=influence':area==='workshop'?'?view=training':area==='archive'?'?view=exploration':area==='ethics'?'?view=discernment':area==='appendix'?'?view=appendix':area==='skills'?'?view=skills':'?view=theology';
 export const kindsByArea:Record<Area,RecordKind[]>={
- theology:['Devotion'],ethics:['Discernment'],network:['Relationship','Profile','Argument'],workshop:['Skill','Example','Project'],archive:['Expedition','Discovery','Lesson','Occasion','Observation'],appendix:[]
+ theology:['Devotion'],ethics:['Discernment'],network:['Relationship','Profile','Argument'],workshop:['Skill','Example','Project'],archive:['Expedition','Discovery','Lesson','Occasion','Observation'],skills:['Skill'],appendix:[]
 };
 export const kindArea=(kind:RecordKind):JourneyRecord['pillar']=>kind==='Devotion'?'theology':kind==='Discernment'?'ethics':kindsByArea.network.includes(kind)?'network':kindsByArea.workshop.includes(kind)?'workshop':'archive';
 const segments=(p:string)=>p.split('/');
 const label=(p:string)=>segments(p).at(-1)?.replace(/\.md$/i,'')??p;
 function clean(s:string){return s.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,'$2').replace(/\[\[([^\]]+)\]\]/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,'').replace(/[*_=~`]/g,'').trim();}
 export type SourceCategory={area:Area;collection:string;subcollection:string;kind:RecordKind|null};
+export const journeyParallels=[
+ {network:'Sources',workshop:'Material',archive:'Frontiers',alignment:'Unknowns',essence:'Extrication',domain:'Tech'},
+ {network:'Steps',workshop:'Mystical',archive:'Fictions',alignment:'Allies',essence:'Emulation',domain:'Worlds'},
+ {network:'Successes',workshop:'Metaphysical',archive:'Fables',alignment:'Rivals',essence:'Education',domain:'Lives'},
+] as const;
+export const coreLayers=['Theology','Goodness','Evil','Influence','Training','Exploration','Sources','Steps','Successes','Metaphysical','Material','Mystical','Fables','Frontiers','Fictions','Allies','Rivals','Unknowns','Education','Extrication','Emulation','Tech','Lives','Worlds'] as const;
+export const pillarSections:Record<Pillar,readonly string[]>={network:['Inspirations','Beliefs','Sources','Steps','Successes','Allies','Rivals','Unknowns','Profiles'],workshop:['Competencies','Essences','Metaphysical','Material','Mystical','Education','Extrication','Emulation','Offshoots'],archive:['Expeditions','Discoveries','Fables','Frontiers','Fictions','Tech','Lives','Worlds','Occasions']};
+export const sectionHeader:Record<Pillar,string>={network:'Beliefs',workshop:'Essences',archive:'Discoveries'};
+export const privateExclusions=new Set(['Career.md','Edit Structures.md']);
 export function classifySource(path:string):SourceCategory{
- const p=segments(path),root=p[0],sub=p[1]??'',leaf=p[2]??'',more=p[3]??'';
- if(root==='01 - Theology'){
-  if(sub==='Goodness'||sub==='Evil')return {area:'ethics',collection:'Discernment',subcollection:sub,kind:'Discernment'};
-  return {area:'theology',collection:sub==='Devotions'?'Devotions':'Theology',subcollection:sub==='Devotions'?'Scripture study':'Foundation',kind:'Devotion'};
- }
+ const p=segments(path),root=p[0],sub=p[1]??'',leaf=p[2]??'',more=p[3]??'',last=p.at(-1)??'';
+ const category=(area:Area,collection:string,subcollection:string,kind:RecordKind|null):SourceCategory=>({area,collection,subcollection,kind});
+ if(root==='01 - Theology')return sub==='Goodness'||sub==='Evil'?category('ethics','Discernment',sub,'Discernment'):category('theology',sub==='Devotions'?'Devotions':'Theology',sub==='Devotions'?'Scripture study':'Foundation','Devotion');
  if(root==='02 - Guidelines'){
-  if(sub==='Inspirations')return {area:'network',collection:'Inspirations',subcollection:leaf==='Roles'?'Roles':'Identity & purpose',kind:'Profile'};
-  if(sub==='Competencies')return {area:'workshop',collection:'Competencies',subcollection:leaf==='Abilities'?'Abilities':'Skills & resources',kind:'Skill'};
-  return {area:'archive',collection:'Expeditions',subcollection:leaf==='Travels'?(more||'Travels'):'Seasonal & geographic planning',kind:'Expedition'};
+  if(sub==='Inspirations')return category('network','Inspirations',leaf==='Roles'?'Roles':'Inspirations','Profile');
+  if(sub==='Competencies')return category('workshop','Competencies',leaf==='Abilities'?'Abilities':'Competencies','Skill');
+  return category('archive','Expeditions',leaf==='Travels'?(more.endsWith('.md')?'Travels':more||'Travels'):'Expeditions','Expedition');
  }
  if(root==='03 - Relationships'){
-  if(sub==='Arguments')return {area:'network',collection:'Arguments',subcollection:'Comparative reasoning',kind:'Argument'};
-  if(sub==='Profiles')return {area:'network',collection:'Profiles',subcollection:[leaf,more && !more.endsWith('.md')?more:''].filter(Boolean).join(' / ')||'Profiles',kind:'Profile'};
-  return {area:'network',collection:'Influence',subcollection:leaf==='Beliefs'?(more||'Beliefs'):leaf||'Influence',kind:'Relationship'};
+  if(sub==='Arguments')return category('network','Beliefs','Arguments','Argument');
+  if(sub==='Profiles')return category('network','Profiles',[leaf.replace(/^E[123] - /,''),more&&!more.endsWith('.md')?more:''].filter(Boolean).join(' / ')||'Profiles','Profile');
+  if(leaf==='Beliefs')return category('network','Beliefs',alignment.includes(more)?more:'Beliefs','Relationship');
+  return category('network','Beliefs',['Sources','Steps','Successes'].includes(leaf)?leaf:'Beliefs','Relationship');
  }
- if(root==='04 - Examples')return {area:'workshop',collection:sub==='Training'?'Training':sub||'Examples',subcollection:leaf==='Essences'?(more||'Essences'):leaf||sub,kind:'Example'};
+ if(root==='04 - Examples'){
+  if(sub==='Offshoots')return category('workshop','Offshoots','Offshoots','Project');
+  if(sub==='Gifts')return category('workshop','Essences','Gifts','Example');
+  return category('workshop','Essences',leaf==='Essences'?(['Education','Extrication','Emulation'].includes(more)?more:'Essences'):(['Metaphysical','Material','Mystical'].includes(leaf)?leaf:'Essences'),'Example');
+ }
  if(root==='05 - Journals'){
-  if(sub==='Lessons')return {area:'archive',collection:'Lessons',subcollection:leaf||'Lessons',kind:'Lesson'};
-  if(sub==='Occasions')return {area:'archive',collection:'Occasions',subcollection:leaf||'Occasions',kind:'Occasion'};
-  if(leaf==='Discoveries')return {area:'archive',collection:'Discoveries',subcollection:more||'Discoveries',kind:'Discovery'};
-  return {area:'archive',collection:'Exploration',subcollection:leaf||'Exploration',kind:'Observation'};
+  if(sub==='Lessons')return category('archive','Discoveries',({Devices:'Tech',Characters:'Lives',Settings:'Worlds'} as Record<string,string>)[leaf]||'Discoveries','Lesson');
+  if(sub==='Occasions')return category('archive','Occasions',({Continuous:'Prospective',Recurring:'Testing',Temporary:'Complete'} as Record<string,string>)[leaf]||'Occasions','Occasion');
+  if(leaf==='Discoveries'){
+   const skill=p[4];
+   if(skill&&subjects.includes(skill)&&p.length>=6)return category('skills',more,skill,'Skill');
+   return category('archive','Discoveries',['Tech','Lives','Worlds'].includes(more)?more:'Discoveries','Discovery');
+  }
+  return category('archive','Discoveries',['Fables','Frontiers','Fictions'].includes(leaf)?leaf:'Discoveries','Observation');
  }
- if(root==='06 - Networks')return {area:'appendix',collection:sub==='Appendix'?leaf||'Appendix':sub||'Network administration',subcollection:leaf||sub,kind:null};
- if(root==='07 - Workshops')return {area:'workshop',collection:'Work projects',subcollection:sub||'Work projects',kind:'Project'};
- if(root==='08 - Archives')return {area:'archive',collection:'Inventory',subcollection:sub||'Inventory',kind:'Observation'};
- if(root==='Bible Questions.md')return {area:'theology',collection:'Devotions',subcollection:'Questions',kind:'Devotion'};
- if(root==='Career.md'||root==='Edit Structures.md')return {area:'workshop',collection:'Work projects',subcollection:root==='Career.md'?'Career':'Creative production',kind:'Project'};
- if(root==='US_Gov_Rankings.docx')return {area:'archive',collection:'Discoveries',subcollection:'Society',kind:'Discovery'};
- return {area:'appendix',collection:'Other resources',subcollection:'Attachments',kind:null};
+ if(root==='06 - Networks')return category('appendix',sub==='Appendix'?leaf||'Tables':sub||'Other resources',leaf||sub,null);
+ if(root==='07 - Workshops')return category('workshop','Offshoots',sub||'Offshoots','Project');
+ if(root==='08 - Archives')return category('archive','Occasions',stageList.includes(sub as Stage)?sub:'Occasions','Observation');
+ if(root==='Bible Questions.md')return category('theology','Devotions','Questions','Devotion');
+ if(root==='US_Gov_Rankings.docx')return category('skills','Tech','Society','Skill');
+ return category('appendix','Other resources','Attachments',null);
 }
 export type SourceLine={line:number;type:'blank'|'heading'|'table'|'list'|'text';text:string;links:string[]};
 export type SourceDoc=SourceCategory&{path:string;title:string;lines:SourceLine[];headings:{line:number;level:number;title:string}[];steps:{line:number;text:string}[];tags:string[];date:string;status:string;linkCount:number;nonempty:number;bytes:number;search:string};
@@ -102,7 +117,7 @@ export function analyzeNote(item:VaultItem):SourceDoc{
  });
  return {...classifySource(item.path),path:item.path,title:label(item.path),lines,headings,steps,tags,date,status,linkCount,nonempty,bytes:item.blob?.size??(item.text??'').length,search:(item.path+'\n'+(item.text??'')).toLowerCase()};
 }
-export function indexVault(items:VaultItem[]){return items.filter(i=>i.kind==='file').map(analyzeNote);}
+export function indexVault(items:VaultItem[]){return items.filter(i=>i.kind==='file'&&!privateExclusions.has(i.path)).map(analyzeNote);}
 export type CatalogEntry={line:number;context:string;title:string;raw:string;links:string[];type:SourceLine['type']};
 export function catalogEntries(doc:SourceDoc){
  const result:CatalogEntry[]=[],stack:{level:number;title:string}[]=[],byLine=new Map(doc.headings.map(h=>[h.line,h]));
@@ -118,7 +133,7 @@ export function catalogEntries(doc:SourceDoc){
  return result;
 }
 export function sourcesFor(docs:SourceDoc[],area:Area,collection?:string){return docs.filter(d=>d.area===area&&(!collection||collection===d.collection));}
-export function subjectDoc(docs:SourceDoc[],subject:string){return docs.find(d=>d.collection==='Discoveries'&&d.title.toLowerCase()===subject.toLowerCase());}
+export function subjectDoc(docs:SourceDoc[],subject:string){return docs.find(d=>d.area==='skills'&&d.subcollection===subject&&d.title.toLowerCase()===subject.toLowerCase());}
 export function getBlock(doc:SourceDoc|undefined,heading:string){
  if(!doc)return [];
  const aliases:Record<string,string>={graphics:'designs',animation:'photography',literature:'stories'};
@@ -153,4 +168,29 @@ export function normalizedState(raw:unknown):JourneyState{
  if(!raw||typeof raw!=='object')return blankJourney;
  const s=raw as Partial<JourneyState>;
  return {records:Array.isArray(s.records)?s.records.filter(r=>r&&typeof r.id==='string'&&typeof r.title==='string'&&stageList.includes(r.stage)):[],steps:s.steps&&typeof s.steps==='object'?s.steps:{},progress:{...blankJourney.progress,...s.progress}};
+}
+
+// Read DOCX document paragraphs locally; the original blob remains unchanged.
+export async function hydrateSourceText(items:VaultItem[]):Promise<VaultItem[]>{
+ return Promise.all(items.map(async item=>{
+  if(item.kind!=='file'||item.text!==undefined||!item.blob||!/\.docx$/i.test(item.path))return item;
+  try{
+   const buffer=await item.blob.arrayBuffer(),v=new DataView(buffer),bytes=new Uint8Array(buffer),decoder=new TextDecoder();
+   let end=buffer.byteLength-22;while(end>=Math.max(0,buffer.byteLength-65557)&&v.getUint32(end,true)!==0x06054b50)end--;
+   if(end<0||v.getUint32(end,true)!==0x06054b50)return item;
+   let offset=v.getUint32(end+16,true);const count=v.getUint16(end+10,true);const paragraphs:string[]=[];
+   for(let i=0;i<count;i++){
+    if(v.getUint32(offset,true)!==0x02014b50)break;
+    const method=v.getUint16(offset+10,true),size=v.getUint32(offset+20,true),nameLength=v.getUint16(offset+28,true),extra=v.getUint16(offset+30,true),comment=v.getUint16(offset+32,true),local=v.getUint32(offset+42,true),name=decoder.decode(bytes.subarray(offset+46,offset+46+nameLength));
+    offset+=46+nameLength+extra+comment;
+    if(!/^word\/(?:document|footnotes|endnotes|comments|header\d+|footer\d+)\.xml$/.test(name))continue;
+    const start=local+30+v.getUint16(local+26,true)+v.getUint16(local+28,true),chunk=buffer.slice(start,start+size);
+    const xml=method===0?decoder.decode(chunk):method===8?await new Response(new Blob([chunk]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():'';
+    if(!xml)continue;
+    const tree=new DOMParser().parseFromString(xml,'application/xml');
+    for(const paragraph of Array.from(tree.getElementsByTagNameNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main','p'))){paragraphs.push(Array.from(paragraph.getElementsByTagNameNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main','t')).map(t=>t.textContent??'').join(''));}
+   }
+   return paragraphs.length?{...item,text:paragraphs.join('\n')}:item;
+  }catch{return item;}
+ }));
 }

@@ -13,8 +13,9 @@ export const archiveDestinations = [
 function currentSection(active?:string) {
   const params=new URLSearchParams(location.search);
   const view=active ?? params.get('view');
-  if (view==='theology' || (!view && !location.search)) return 'theology';
+  if (view==='theology') return 'theology';
   if (view==='discernment' || view==='ethics') return 'ethics';
+  if (view==='skills') return 'skills';
   if (view==='appendix' || view==='personal') return 'appendix';
   if (view==='influence') return 'social';
   if (view==='training') return 'workshop';
@@ -49,6 +50,7 @@ export function PrimaryNavigation({active}: {active?:string}) {
     {id:'social',label:'Network',href:'?view=influence'},
     {id:'workshop',label:'Workshop',href:'?view=training'},
     {id:'archive',label:'Archive',href:'?view=exploration'},
+    {id:'skills',label:'Skills',href:'?view=skills'},
   ];
 
   return <nav className="lab-primary-tabs" aria-label="Primary navigation">
@@ -63,11 +65,12 @@ export function SiteHeader({active}: {active?:string}) {
   const destinations=[
     {id:'theology',label:'Theology',href:'?view=theology',children:[{label:'Devotions',href:'?view=theology&section=Devotions'},{label:'Scripture study',href:'?view=theology&section=Scripture%20study'},{label:'Calendar',href:'?view=theology&section=Calendar'}]},
     {id:'ethics',label:'Goodness & Evil',href:'?view=discernment'},
-    {id:'social',label:'Network · Influence',href:'?view=influence',children:[{label:'Inspirations',href:'?view=influence&section=Inspirations'},{label:'Relationships & influence',href:'?view=influence&section=Influence'},{label:'Profiles',href:'?view=influence&section=Profiles'},{label:'Arguments',href:'?view=influence&section=Arguments'},{label:'Original social network',href:'?view=social'+context}]},
-    {id:'workshop',label:'Workshop · Training',href:'?view=training',children:[{label:'Competencies',href:'?view=training&section=Competencies'},{label:'Training & examples',href:'?view=training&section=Training'},{label:'Work projects',href:'?view=training&section=Work%20projects'},{label:'Original Workshop',href:'?view=workshop'+context},{label:'Conservation projects',href:'?view=projects'}]},
-    {id:'archive',label:'Archive · Exploration',href:'?view=exploration',children:[{label:'Expeditions',href:'?view=exploration&section=Expeditions'},{label:'Discoveries',href:'?view=exploration&section=Discoveries'},{label:'Lessons',href:'?view=exploration&section=Lessons'},{label:'Occasions',href:'?view=exploration&section=Occasions'},{label:'Inventory',href:'?view=exploration&section=Inventory'},{label:'Original research archive',href:'?view=archive'+context},...archiveDestinations.map(link=>({...link,href:link.href+context}))]},
-    {id:'appendix',label:'Appendix',href:'?view=appendix',children:[{label:'Private source library',href:'?view=personal'}]},
-    {id:'home',label:'Original interactive world',href:'?view=home'},
+    {id:'social',label:'Network · Influence',href:'?view=influence',children:['Inspirations','Beliefs','Sources','Steps','Successes','Allies','Rivals','Unknowns','Profiles'].map(label=>({label,href:'?view=influence&section='+encodeURIComponent(label)})).concat([{label:'Social network',href:'?view=social'+context}])},
+    {id:'workshop',label:'Workshop · Training',href:'?view=training',children:['Competencies','Essences','Metaphysical','Material','Mystical','Education','Extrication','Emulation','Offshoots'].map(label=>({label,href:'?view=training&section='+encodeURIComponent(label)})).concat([{label:'Classroom and skill trees',href:'?view=workshop'+context},{label:'Conservation projects',href:'?view=projects'}])},
+    {id:'archive',label:'Archive · Exploration',href:'?view=exploration',children:['Expeditions','Discoveries','Fables','Frontiers','Fictions','Tech','Lives','Worlds','Occasions'].map(label=>({label,href:'?view=exploration&section='+encodeURIComponent(label)})).concat([{label:'Research archive',href:'?view=archive'+context},...archiveDestinations.map(link=>({...link,href:link.href+context}))])},
+    {id:'skills',label:'Set 2 · 24 Skills',href:'?view=skills'},
+    {id:'appendix',label:'Set 3 · Structure',href:'?view=appendix',children:[{label:'Tables',href:'?view=appendix&section=Tables'},{label:'Tags',href:'?view=appendix&section=Tags'},{label:'Templates',href:'?view=appendix&section=Templates'},{label:'Private source library',href:'?view=personal'}]},
+    {id:'home',label:'Interactive world',href:'?view=home'},
     {id:'progress',label:'Journey profile',href:'?view=progress'},
     {id:'about',label:'About',href:'?view=about'},
   ];
