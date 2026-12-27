@@ -5,7 +5,7 @@ export type Area='theology'|'ethics'|Pillar|'appendix';
 export type Stage='Prospective'|'Testing'|'Complete';
 export type RecordKind='Devotion'|'Discernment'|'Relationship'|'Argument'|'Profile'|'Skill'|'Example'|'Project'|'Expedition'|'Discovery'|'Lesson'|'Occasion'|'Observation';
 export type JourneyRecord={
- id:string; kind:RecordKind; pillar:Pillar|'theology'|'ethics'; title:string; date:string; subject:string; source:string; aim:string; evidence:string; next:string; stage:Stage; links:string[]; detail:string; created:number;
+ id:string; kind:RecordKind; pillar:Pillar|'theology'|'ethics'; title:string; date:string; subject:string; source:string; sourceLine?:number; sourceContext?:string; aim:string; evidence:string; next:string; stage:Stage; links:string[]; detail:string; created:number;
 };
 export type Progress={network:number|null;workshop:number|null;archive:number|null};
 export type JourneyState={records:JourneyRecord[];steps:Record<string,boolean>;progress:Progress};
@@ -71,7 +71,8 @@ export type SourceLine={line:number;type:'blank'|'heading'|'table'|'list'|'text'
 export type SourceDoc=SourceCategory&{path:string;title:string;lines:SourceLine[];headings:{line:number;level:number;title:string}[];steps:{line:number;text:string}[];tags:string[];date:string;status:string;linkCount:number;nonempty:number;bytes:number;search:string};
 export function analyzeNote(item:VaultItem):SourceDoc{
  const headings:SourceDoc['headings']=[],steps:SourceDoc['steps']=[],tags:string[]=[];let date='',status='',linkCount=0,nonempty=0,inSteps=false;
- const lines=(item.text===undefined?[]:item.text.split(/\r?\n/)).map((raw,index):SourceLine=>{
+ const rawLines=item.text?item.text.split(/\r?\n/):[];if(rawLines.at(-1)==='')rawLines.pop();
+ const lines=rawLines.map((raw,index):SourceLine=>{
   const t=raw.trim(),n=index+1,links=[...t.matchAll(/\[\[([^\]]+)\]\]|https?:\/\/[^\s)\]<>]+/g)].map(m=>m[1]??m[0]);linkCount+=links.length;if(t)nonempty++;
   const h=t.match(/^(#{1,6})\s+(.+)/);
   const numbered=t.match(/^\d+[.)]\s+(.+)/);
@@ -87,6 +88,20 @@ export function analyzeNote(item:VaultItem):SourceDoc{
  return {...classifySource(item.path),path:item.path,title:label(item.path),lines,headings,steps,tags,date,status,linkCount,nonempty,bytes:item.blob?.size??(item.text??'').length,search:(item.path+'\n'+(item.text??'')).toLowerCase()};
 }
 export function indexVault(items:VaultItem[]){return items.filter(i=>i.kind==='file').map(analyzeNote);}
+export type CatalogEntry={line:number;context:string;title:string;raw:string;links:string[];type:SourceLine['type']};
+export function catalogEntries(doc:SourceDoc){
+ const result:CatalogEntry[]=[],stack:{level:number;title:string}[]=[],byLine=new Map(doc.headings.map(h=>[h.line,h]));
+ for(const line of doc.lines){
+  const heading=byLine.get(line.line);
+  if(heading){while(stack.length&&stack[stack.length-1].level>=heading.level)stack.pop();stack.push({level:heading.level,title:heading.title});continue;}
+  const t=line.text.trim();if(!t||/^[-| :]+$/.test(t)||/^---$/.test(t)||/^\x60\x60\x60/.test(t))continue;
+  const plain=clean(t.replace(/^\s*(?:[-*+]\s|\d+[.)]\s)/,'').replace(/^\|/,'').replace(/\|$/,''));
+  if(!plain||plain.length<3)continue;
+  const title=plain.length>120?plain.slice(0,117)+'…':plain;
+  result.push({line:line.line,context:stack.map(s=>s.title).join(' / '),title,raw:t,links:line.links,type:line.type});
+ }
+ return result;
+}
 export function sourcesFor(docs:SourceDoc[],area:Area,collection?:string){return docs.filter(d=>d.area===area&&(!collection||collection===d.collection));}
 export function subjectDoc(docs:SourceDoc[],subject:string){return docs.find(d=>d.collection==='Discoveries'&&d.title.toLowerCase()===subject.toLowerCase());}
 export function getBlock(doc:SourceDoc|undefined,heading:string){
