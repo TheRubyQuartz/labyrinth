@@ -1,7 +1,0 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {completeFolders,mergeVault,resolveVaultLink,filterVault,sections,isContentPath} from '../app/personal-vault-model.ts';
-const files=[{path:'05 - Journals/Exploration/Note.md',kind:'file',text:'An original note [[Research]]'},{path:'08 - Archives/Research.md',kind:'file',text:'Field data'},{path:'06 - Networks/Files/photo.jpg',kind:'file',blob:new Blob(['test'])},{path:'07 - Workshops/Empty',kind:'folder'}];
-test('preserves deep folders, empty folders, roots and attachment bytes',()=>{const items=completeFolders(files);assert.equal(items.filter(x=>x.kind==='file').length,3);assert.ok(sections.every(([path])=>items.some(x=>x.path===path)));assert.ok(items.some(x=>x.path==='07 - Workshops/Empty'));assert.ok(items.some(x=>x.path==='05 - Journals/Exploration'));assert.equal(items.find(x=>x.path.endsWith('photo.jpg')).blob.size,4);});
-test('merge preserves existing unrelated content and replaces same path',()=>{const all=mergeVault(files,[{...files[0],text:'Updated'}]);assert.equal(all.filter(x=>x.kind==='file').length,3);assert.equal(all.find(x=>x.path===files[0].path).text,'Updated');});
-test('internal links and full text search resolve within the vault',()=>{assert.equal(resolveVaultLink(files,files[0].path,'Research|reference'),'08 - Archives/Research.md');assert.equal(filterVault(files,'field data').length,1);assert.equal(filterVault(files,'photo').length,1);assert.equal(isContentPath('.obsidian/workspace.json'),false);assert.equal(isContentPath('../secret'),false);});

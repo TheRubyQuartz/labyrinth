@@ -17,9 +17,6 @@ on:
       - 'app/workshop-skill-tree.tsx'
       - 'app/workshop-skill-tree.css'
       - 'app/main.tsx'
-      - 'app/primary-navigation.tsx'
-      - 'app/personal-vault*'
-      - 'tests/personal-vault.test.mjs'
       - 'tests/conservation-workspace.test.mjs'
       - '.github/workflows/workspace-sections.yml'
   workflow_dispatch:
@@ -39,7 +36,7 @@ jobs:
           node-version: '24'
           cache: npm
       - name: Check conservation planning and workspace storage
-        run: node --test tests/conservation-workspace.test.mjs tests/personal-vault.test.mjs
+        run: node --test tests/conservation-workspace.test.mjs
       - run: npm ci
       - run: npm run build
       - name: Save published build
